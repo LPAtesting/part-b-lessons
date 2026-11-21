@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part B Practice Questions — 5.3 Comparative Laws &amp; 5.4 Conflicts of Law (2026)</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-light: #64748b;
+    --primary: #1e3a8a;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --accent: #b45309;
+    --accent-soft: #fef3c7;
+    --green: #15803d;
+    --green-soft: #f0fdf4;
+    --green-border: #86efac;
+    --red: #b91c1c;
+    --red-soft: #fef2f2;
+    --red-border: #fca5a5;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    background: #0f172a;
+    color: #fff;
+    padding: 18px 20px;
+    border-bottom: 3px solid #3b82f6;
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    margin-top: 2px;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: #1e293b;
+    border-radius: 8px;
+    padding: 3px;
+    gap: 4px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mode-btn.active {
+    background: #3b82f6;
+    color: #fff;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+  .stat-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-light);
+    font-weight: 600;
+  }
+  .stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .controls-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tabs-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tab-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .tab-btn.update-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1 1 220px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-family: inherit;
+  }
+  select {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    background: #fff;
+    font-family: inherit;
+    color: var(--text);
+  }
+  .btn-secondary {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: var(--surface-alt); }
+  .btn-primary {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-danger {
+    border: 1px solid var(--red-border);
+    background: var(--red-soft);
+    color: var(--red);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .layout-grid {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .layout-grid { grid-template-columns: 1fr; }
+  }
+  .sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .sidebar-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-light);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+  .q-dot {
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    border-radius: 6px;
+    padding: 6px 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+  }
+  .q-dot.current { outline: 2px solid var(--primary); outline-offset: 1px; }
+  .q-dot.correct { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+  .q-dot.wrong { background: var(--red-soft); border-color: var(--red-border); color: var(--red); }
+  .q-dot.answered { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+  .q-dot.flagged::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f59e0b;
+  }
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+  }
+  .badge.topic { background: var(--surface-alt); color: var(--text-muted); border-color: var(--border); }
+  .badge.update { background: var(--accent-soft); color: var(--accent); border-color: #fde68a; }
+  .flag-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .flag-btn.flagged {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+  }
+  .q-stem {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.93rem;
+    color: var(--text);
+    transition: all 0.12s;
+  }
+  .option-btn:hover { border-color: #94a3b8; background: #f8fafc; }
+  .option-btn.selected { border-color: var(--primary); background: var(--primary-soft); }
+  .option-btn.correct-opt { border-color: var(--green); background: var(--green-soft); }
+  .option-btn.wrong-opt { border-color: var(--red); background: var(--red-soft); }
+  .opt-letter {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--surface-alt);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  .option-btn.selected .opt-letter { background: var(--primary); color: #fff; }
+  .option-btn.correct-opt .opt-letter { background: var(--green); color: #fff; }
+  .option-btn.wrong-opt .opt-letter { background: var(--red); color: #fff; }
+  .explanations-box {
+    margin-top: 18px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .verdict-banner {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 12px;
+  }
+  .verdict-banner.right { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-border); }
+  .verdict-banner.wrong { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+  .exp-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+  .exp-item.is-right {
+    background: var(--green-soft);
+    border-color: var(--green-border);
+  }
+  .exp-item.is-chosen-wrong {
+    background: var(--red-soft);
+    border-color: var(--red-border);
+  }
+  .exp-head {
+    font-weight: 700;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .kbd-hint {
+    font-size: 0.76rem;
+    color: var(--text-light);
+    margin-top: 10px;
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 12px;
+    max-width: 420px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .modal p { margin: 0 0 16px; font-size: 0.9rem; color: var(--text-muted); }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  .empty-state {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Singapore Bar Part B — 5.3 Comparative Laws &amp; 5.4 Conflicts of Law</h1>
+      <div class="subtitle">56 Sample-Style MCQs &bull; Full 2023&ndash;2026 Law Updates &amp; Errata Integrated &bull; Right &amp; Wrong Explanations for Every Option</div>
+    </div>
+    <div class="mode-switch" role="group" aria-label="Quiz Mode">
+      <button type="button" class="mode-btn active" id="btnStudyMode">Study Mode</button>
+      <button type="button" class="mode-btn" id="btnExamMode">Mock Exam</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-label">Answered</div>
+      <div class="stat-value" id="statAnswered">0 / 56</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Overall Score</div>
+      <div class="stat-value" id="statScore">0%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">5.3 Comparative</div>
+      <div class="stat-value" id="stat53">0 / 28</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">5.4 Conflicts</div>
+      <div class="stat-value" id="stat54">0 / 28</div>
+    </div>
+  </div>
+
+  <div class="controls-panel">
+    <div class="tabs-row">
+      <div class="tab-group" id="moduleTabs">
+        <button type="button" class="tab-btn active" data-module="ALL">All (56)</button>
+        <button type="button" class="tab-btn" data-module="5.3">5.3 Comparative Laws (28)</button>
+        <button type="button" class="tab-btn" data-module="5.4">5.4 Conflicts of Law (28)</button>
+        <button type="button" class="tab-btn update-tab" data-module="UPDATES">2023&ndash;2026 Updates &amp; Errata</button>
+      </div>
+      <div class="tab-group">
+        <button type="button" class="btn-secondary" id="btnViewToggle">View: Single Question</button>
+        <button type="button" class="btn-primary" id="btnSubmitExam" style="display:none;">Submit Mock Exam</button>
+        <button type="button" class="btn-secondary" id="btnRetryWrong">Retry Incorrect</button>
+        <button type="button" class="btn-secondary" id="btnDownloadHtml">Download HTML</button>
+        <button type="button" class="btn-secondary" id="btnExportMd">Export Notes (.md)</button>
+        <button type="button" class="btn-danger" id="btnReset">Reset</button>
+      </div>
+    </div>
+    <div class="filters-row">
+      <input type="text" class="search-input" id="searchInput" placeholder="Search questions, cases, statutes (press /)...">
+      <select id="topicSelect" aria-label="Filter by topic">
+        <option value="ALL">All Topics</option>
+      </select>
+      <select id="statusSelect" aria-label="Filter by status">
+        <option value="ALL">All Statuses</option>
+        <option value="UNANSWERED">Unanswered</option>
+        <option value="CORRECT">Correct</option>
+        <option value="INCORRECT">Incorrect</option>
+        <option value="FLAGGED">Flagged</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="layout-grid">
+    <aside class="sidebar" id="sidebarPanel">
+      <div class="sidebar-title">Question Navigator (<span id="navCount">56</span>)</div>
+      <div class="q-grid" id="qGrid"></div>
+      <div class="kbd-hint">Keys: <b>1&ndash;4</b> / <b>A&ndash;D</b> answer &bull; <b>N/P</b> next/prev &bull; <b>F</b> flag &bull; <b>/</b> search</div>
+    </aside>
+    <main id="mainContent"></main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="resetModal">
+  <div class="modal">
+    <h3>Reset Progress?</h3>
+    <p>This will clear all selected answers, exam submission state, and flags. You can retake all 56 questions from scratch.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" id="btnCancelReset">Cancel</button>
+      <button type="button" class="btn-danger" id="btnConfirmReset">Reset All</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"id": 1, "module": "5.3", "topic": "Civil Law & Case Law", "tag": "Core Doctrine", "stem": "In a civil law jurisdiction such as Indonesia or Thailand, how should a practitioner treat prior judicial decisions when advising a client on a contractual dispute?", "options": {"A": "Prior decisions have persuasive force only when they show sufficient uniformity and consistency.", "B": "Prior decisions are strictly binding under stare decisis if decided by the Supreme Court and published in the official gazette without dissent.", "C": "Prior decisions are completely irrelevant because only the codified statutes constitute law.", "D": "Prior decisions are binding even when there are competing judicial views, provided the majority of lower courts follow them."}, "correct": "A", "explanations": {"A": "Correct. Under the French-derived principle of constant jurisprudence (jurisprudence constante), past decisions are not binding but carry persuasive force when there is a sufficient level of uniformity and consistency across precedents.", "B": "Incorrect. Civil law jurisdictions do not adopt the common-law doctrine of stare decisis; no single decision—even from a Supreme Court—strictly binds future courts.", "C": "Incorrect. Case law is not entirely irrelevant; while the code is the primary port of call, uniform trends of decisions carry considerable persuasive and authoritative force.", "D": "Incorrect. Where there are competing views or inconsistent decisions in past case law, no relevance is given to those precedents."}}, {"id": 2, "module": "5.3", "topic": "Indonesia — Civil Code", "tag": "Core Doctrine", "stem": "Which of the following statements about the Indonesian Civil Code (ICC) is CORRECT?", "options": {"A": "The official Bahasa Indonesia translation enacted in 1960 is the authoritative text for interpreting contract disputes.", "B": "The 1960 Agrarian Law and 1974 Marriage Law repealed Book Three of the ICC in its entirety, so Indonesian contract law is now governed solely by ministerial regulations.", "C": "The ICC is divided into six books modelled on the German Civil Code of 1900.", "D": "Because the original 1847 Dutch text is near impossible to amend directly, Indonesian legislators issue new statutes that override parts of the Code."}, "correct": "D", "explanations": {"A": "Incorrect. There is no official Indonesian-language version of the ICC; the mid-19th century Dutch version (1847) remains the authoritative text.", "B": "Incorrect. Those statutes replaced provisions on real property (Book Two) and marriage (Book One); Book Three on Contracts remains intact and continues to govern Indonesian contract law.", "C": "Incorrect. The ICC is derived from the Dutch/French Napoleonic Code and has 4 books (Persons, Goods/Assets, Contracts, Evidence & Prescription)—whereas the Thai CCC has 6 books modelled on the German BGB.", "D": "Correct. Amending the Dutch-language Code directly is practically impossible, so legislators instead enact separate statutes (e.g., the 1960 Agrarian Law on real property and 1974 Marriage Law) to override specific Code provisions."}}, {"id": 3, "module": "5.3", "topic": "Indonesia — Supplementary Laws", "tag": "2023–2026 Update", "stem": "Under Indonesia's Law No. 2 of 2022, the Second Amendment to Roads Law No. 38 of 2004 (and its May 2024 implementing regulation), which of the following is a codified ground for adjusting toll road tariffs?", "options": {"A": "Any unilateral increase in the concessionaire's internal administrative overhead.", "B": "A fluctuation in global crude oil prices or foreign exchange rates exceeding 10% over two consecutive quarters, regardless of any impact on investment viability.", "C": "A central government policy that affects the investment viability of the toll road.", "D": "An unapproved expansion of tollbooth staffing without any impact on the business plan."}, "correct": "C", "explanations": {"A": "Incorrect. Internal administrative overhead is not one of the three codified grounds under Law No. 2 of 2022.", "B": "Incorrect. Oil price fluctuations are not listed as a statutory tariff-adjustment ground under Law No. 2 of 2022. Note also that Law No. 2 of 2022 cross-refers to Law No. 2 of 2012 on Land Acquisition in the Public Interest for public road land procurement.", "C": "Correct. Law No. 2 of 2022, amending Law No. 38 of 2004 on Roads (implemented by Government Regulation / PP No. 23 of 2024 of 20 May 2024) codified three grounds for tariff adjustment: (1) traffic-service procurement in the network, (2) business-plan scope expansion impacting investment viability, and (3) central government policy affecting investment viability.", "D": "Incorrect. The statutory ground requires an expansion of scope in the business plan that impacts investment viability, not mere unapproved staffing changes."}}, {"id": 4, "module": "5.3", "topic": "Indonesia — Language Law", "tag": "2023–2026 Update & Errata", "stem": "PT IndoCorp (an Indonesian company) and SingCo Pte Ltd execute a commercial supply agreement solely in English. Later, PT IndoCorp sues in an Indonesian District Court to annul the contract under Article 31 of Law No. 24 of 2009 for lacking a Bahasa Indonesia version. Applying SEMA No. 3 of 2023 (29 December 2023), how will the court rule?", "options": {"A": "The contract is automatically null and void (batal demi hukum) because Article 31 of Law No. 24 of 2009 mandates Bahasa Indonesia for all contracts involving Indonesian parties, leaving no judicial discretion.", "B": "The contract can only be annulled if it is proven that the absence of an Indonesian version was NOT a result of bad faith.", "C": "The contract is valid only if SingCo proves that it registered the English-only contract with the Ministry of Law and Human Rights within 30 days.", "D": "The contract cannot be annulled merely for lacking an Indonesian version, unless it is proven that the omission resulted from bad faith."}, "correct": "D", "explanations": {"A": "Incorrect. While pre-2019 courts sometimes declared English-only contracts batal demi hukum, SEMA No. 3 of 2023 expressly ended automatic annulment.", "B": "Incorrect. This is the exact inverted double-negative error from the unamended Prewrites notes! SEMA No. 3 of 2023 states the opposite.", "C": "Incorrect. There is no 30-day ministerial registration rule under Law No. 24 of 2009, PR 63/2019, or SEMA No. 3 of 2023 (though bilingual execution remains best practice).", "D": "Correct. Under SEMA No. 3 of 2023 (29 Dec 2023), an Indonesian court cannot annul a private contract with a foreign element merely because it lacks a Bahasa Indonesia text, unless the challenging party proves the absence was due to bad faith."}}, {"id": 5, "module": "5.3", "topic": "Indonesia — 2023–2026 Statutory Updates", "tag": "2023–2026 Update", "stem": "Which statement accurately reflects Indonesia's 2023–2026 arbitration, criminal, data protection, and employment law updates?", "options": {"A": "Law No. 1 of 2023 (the new Indonesian Criminal Code / KUHP Baru) took effect on 2 January 2026 and introduces codified corporate criminal liability.", "B": "PERMA No. 3 of 2023 broadened 'public order' (ketertiban umum) so District Courts can more easily refuse foreign arbitral awards.", "C": "Indonesia's PDP Law (Law No. 27 of 2022) remains in a non-binding transition period until 17 October 2027, during which corporate controllers face no statutory confidentiality obligations.", "D": "SEMA No. 1 of 2025 abolished severance pay whenever a fixed-term employment contract (PKWT) is converted to a permanent contract (PKWTT)."}, "correct": "A", "explanations": {"A": "Correct. Enacted on 2 January 2023 and effective 2 January 2026, Law No. 1 of 2023 replaced the colonial penal code and introduced codified corporate criminal liability and updated fraud/obstruction offences.", "B": "Incorrect as stated. Art 1 PERMA No. 3 of 2023 (17 Oct 2023) codifies/redefines 'public order' (ketertiban umum) as the foundations of Indonesia's legal, economic and socio-cultural systems; whether adding the economic and socio-cultural pillars broadens judicial discretion is only debated by practitioners, so a settled broadening that makes refusal easier cannot be stated.", "C": "Incorrect. The two-year transition period for Law No. 27 of 2022 ended on 17 October 2024, when it entered full enforcement (implementing regulation PP No. 33 of 2026 takes effect on 16 Jan 2027).", "D": "Incorrect. SEMA No. 1 of 2025 (30 Dec 2025) clarified that on conversion from PKWT to PKWTT, severance tenure runs from the PKWTT start and prior PKWT compensation is offset; it did not abolish severance pay."}}, {"id": 6, "module": "5.3", "topic": "Indonesia — Contract Elements", "tag": "Core Doctrine & Errata", "stem": "Under Indonesian contract law, which pair of defects renders a contract VOIDABLE (rather than null and void ab initio)?", "options": {"A": "Lack of a definite or determinable subject matter and absence of an admissible cause (causa) compliant with prevailing laws, accepted decency, and public policy.", "B": "Lack of consent (duress, mistake, or fraud) and lack of legal capacity.", "C": "Lack of consent and absence of an admissible cause (causa).", "D": "Lack of legal capacity and lack of a definite subject matter."}, "correct": "B", "explanations": {"A": "Incorrect. Definite subject matter and admissible cause are objective elements; their absence renders the contract null and void ab initio.", "B": "Correct. Consent (vitiated by duress, mistake, or fraud—subject to a 5-year suit limit) and capacity (e.g., minors—noting tension between Art 330 ICC's 21, Notary/Child Protection Laws' 18, and 18 under Marriage Law No. 1 of 1974 Arts 47, 50 / SEMA 7/2012; 19 under Law 16/2019 is only the minimum marriage age) are subjective elements whose absence makes the contract voidable upon court annulment.", "C": "Incorrect. Absence of an admissible cause (breaching law, decency, or public policy) makes the contract null and void, not merely voidable.", "D": "Incorrect. Lack of a definite/determinable subject matter renders the contract null and void."}}, {"id": 7, "module": "5.3", "topic": "Indonesia — Contract Interpretation & Performance", "tag": "Core Doctrine", "stem": "An Indonesian court is asked to interpret a commercial contract whose wording in Clause 8 is ambiguous and admits two possible meanings. How should the court proceed under Articles 1342–1351 of the ICC?", "options": {"A": "Apply Article 1342 immediately to enforce only the literal dictionary meaning of Clause 8 without considering the nature of the contract, local custom, or common intention in accordance with the general statutory framework and judicial practice.", "B": "Declare Clause 8 void for uncertainty because Indonesian law prohibits judicial interpretation of unclear clauses.", "C": "Seek the common intention of the parties (Art 1343), adopt a meaning that renders the clause enforceable (Art 1344), and align it with the contract's nature and local custom (Arts 1345–1346).", "D": "Apply the contra proferentem rule exclusively without reference to the nature of the contract or local customary practice."}, "correct": "C", "explanations": {"A": "Incorrect. Article 1342 (plain meaning rule) applies only when the words are clear and coherent; once words are unclear, Articles 1343–1351 are triggered.", "B": "Incorrect. Articles 1343–1351 provide 9 canons of interpretation specifically to resolve unclear clauses rather than voiding them.", "C": "Correct. When wording is unclear, Articles 1343–1346 direct the court to discern the parties' common intention at formation (Art 1343), prefer an interpretation allowing enforcement (Art 1344), and align with the contract's nature (Art 1345) and local custom (Art 1346).", "D": "Incorrect. Articles 1345 and 1346 expressly require considering the nature of the contract and local custom/practice."}}, {"id": 8, "module": "5.3", "topic": "Indonesia — Termination & Remedies", "tag": "Core Doctrine", "stem": "Which statement about contract termination and breach remedies under the Indonesian Civil Code is INCORRECT?", "options": {"A": "If a creditor refuses payment of money or movable goods, the debtor may discharge the contract via certified tender plus court deposit.", "B": "Set-off (compensation) occurs automatically without special procedure when two parties are mutually creditor and debtor for money or similar fungible goods.", "C": "Specific performance is the preferred remedy if it remains possible and reasonable, and contractual rights are discharged after a 30-year limitation period.", "D": "For late payment of money, the ICC allows the court to award default interest up to 12% per annum from the date of breach."}, "correct": "D", "explanations": {"A": "Incorrect (i.e. this statement is true). Certified tender plus court deposit discharges obligations for money or movable goods (not immovable goods) when the creditor refuses acceptance.", "B": "Incorrect (i.e. this statement is true). Automatic compensation/set-off requires no third-party intervention or special procedure when both debts are money or similar goods.", "C": "Incorrect (i.e. this statement is true). Civil law favours specific performance where possible, and the ICC's general limitation period is 30 years (Art 1967), though it does not always run from when the contract took effect (e.g. conditional or fixed-day claims, Art 1990).", "D": "Correct (i.e. this statement is INCORRECT). Under the ICC, interest for late or non-payment of money is capped at 6% per year (not 12%), calculated from the date the petition was filed (not the date of breach)."}}, {"id": 9, "module": "5.3", "topic": "Indonesia — Tort / Delict", "tag": "Core Doctrine", "stem": "Under Article 1365 of the Indonesian Civil Code, how does the 'adequate causation' theory operate for a tort claim?", "options": {"A": "Causality is established if the harm could reasonably have been expected or foreseen from the act, even if the wrongdoer could not foresee the exact form of the harm.", "B": "The wrongdoer is liable under Article 1365 only if they subjectively intended the wrongful act and foresaw both the exact mechanism and full monetary extent of the resulting harm.", "C": "Only natural persons (not corporations) can be sued under Article 1365, and compensation is strictly limited to cash payments.", "D": "The claimant must prove a breach of a written statute; violating unwritten customs or general rules of law cannot ground an Article 1365 claim."}, "correct": "A", "explanations": {"A": "Correct. Under Indonesia's adequate causation theory for Art 1365, an act causes harm if harm could be foreseen/expected to arise from it; foreseeing the specific form of harm is unnecessary.", "B": "Incorrect. The wrongdoer does not need to foresee the exact form or mechanism of the harm, nor is subjective intent required (negligence suffices).", "C": "Incorrect. Art 1365 applies to legal entities/corporations as well as natural persons, and compensation can include specific performance (e.g., repair or restoration to original state).", "D": "Incorrect. An 'unlawful act' under Art 1365 encompasses violations of written laws, generally accepted rules of law, or customs."}}, {"id": 10, "module": "5.3", "topic": "Thailand — CCC Structure & History", "tag": "Core Doctrine & Errata", "stem": "Which statement accurately describes the structure and historical origins of the Thai Civil and Commercial Code (CCC)?", "options": {"A": "Thailand followed France and Germany by enacting two separate codes: a Civil Code for private citizens and a Commercial Code for merchants.", "B": "In 1925, Thailand shifted from a French-modelled draft to base the CCC principally on the German Civil Code (1900) and Japanese Civil Code (1898).", "C": "The Thai CCC is completely exhaustive on all private-law matters, leaving no room for standalone statutes like the Public Limited Companies Act B.E. 2535 (1992) or Unsafe Products Act 2008.", "D": "Thailand is a pure civil law system with zero common law influence and no written constitution."}, "correct": "B", "explanations": {"A": "Incorrect. Unlike France, Germany, and Japan, Thailand combined both civil and commercial contracts into a single unified Civil and Commercial Code.", "B": "Correct. After an unsuccessful French-directed codification, the 1925 Thai-majority drafting committee adopted the German Civil Code (1900) and Japanese Civil Code (1898) as the principal models for the 6-book CCC.", "C": "Incorrect. Just like Indonesia, Thailand supplements the CCC with specific statutes such as the Public Limited Companies Act B.E. 2535 (1992), Securities and Exchange Act 1992, and Liability for Damages Arising from Unsafe Products Act 2008.", "D": "Incorrect. Thailand's legal system is a hybrid influenced by both civil law and common law traditions, with the 2017 Constitution as its supreme law."}}, {"id": 11, "module": "5.3", "topic": "Thailand — 2021–2025 CCC Reforms", "tag": "2023–2026 Update", "stem": "Which of the following correctly states the effect of Thailand's recent CCC reforms (2021–2025)?", "options": {"A": "Under the 2021 Emergency Decree amending ss 7 and 224 CCC, the baseline statutory interest rate remains 7.5% per annum, with default monetary debt interest fixed at 9.5% per annum.", "B": "The Marriage Equality Act (CCC No. 24, eff. 23 Jan 2025) applies only to Book I (General Principles) and leaves Book V (Family Law) unchanged.", "C": "CCC Amendment (No. 23) (eff. 7 Feb 2023) reduced the minimum number of promoters/shareholders in a private limited company from 3 to 2 and expressly permitted e-board meetings.", "D": "For instalment defaults under s 224/1 CCC, default interest is calculated on the entire remaining unmatured principal balance."}, "correct": "C", "explanations": {"A": "Incorrect. The Emergency Decree B.E. 2564 (in force 11 April 2021) reduced the baseline statutory rate (s 7) from 7.5% to 3% per annum and default monetary debt interest (s 224) to 5% per annum (3% + 2%).", "B": "Incorrect. CCC Amendment Act (No. 24) B.E. 2567 (eff. 23 Jan 2025) specifically overhauled Book V (Family Law) and related capacity, spousal consent, matrimonial property, and succession rules into gender-neutral terms.", "C": "Correct. CCC Amendment Act (No. 23) B.E. 2565 (eff. 7 Feb 2023) reduced minimum promoters/shareholders from 3 to 2, expressly allowed electronic board meetings (s 1162/1 CCC), relaxed newspaper notice rules, and introduced a dual-track merger (one company survives) alongside amalgamation (new company formed).", "D": "Incorrect. Section 224/1 CCC confines instalment-default interest solely to the overdue instalment principal, not the entire unmatured balance."}}, {"id": 12, "module": "5.3", "topic": "Thailand — Parol Evidence Rule", "tag": "Errata Fix", "stem": "A Thai contractor and a client execute a written work-for-hire agreement (which Thai law does not require to be in writing). At trial, the contractor seeks to call a witness to prove an oral amendment to the floor plan. Under Thai law, is the witness admissible?", "options": {"A": "No. Section 94 of the Thai Civil and Commercial Code (CCC) strictly bars any witness from contradicting or adding to a written contract, even when writing is not legally required.", "B": "No, unless the opposing party consents to the witness testifying.", "C": "Yes, but only if the contractor first proves that the original contract was destroyed by force majeure.", "D": "Yes. Section 94 of the Thai Civil Procedure Code (CPC) applies only where the law requires written evidence, not where parties merely chose to put a contract in writing."}, "correct": "D", "explanations": {"A": "Incorrect. First, the rule is in section 94 of the Civil Procedure Code (CPC), NOT the CCC (a key errata fix). Second, it does not apply to contracts that do not legally require writing.", "B": "Incorrect. Where s 94 CPC applies, witness testimony is barred irrespective of the other party's consent; conversely, where s 94 does not apply, no consent is needed.", "C": "Incorrect. Force majeure destruction is an exception needed only when s 94 CPC actually applies.", "D": "Correct. Under s 94 Thai CPC (as held in Supreme Court Case No. 2186/2517), contracts requiring neither written form nor written evidence (such as work-for-hire) fall outside s 94, even if the parties put them in writing. (Note also that s 94 CPC permits written collateral documents and exceptions for forgery, invalidity, misinterpretation, force majeure loss, and bad faith.)"}}, {"id": 13, "module": "5.3", "topic": "Thailand — Interpretation & Gap-Filling", "tag": "Core Doctrine", "stem": "A bilingual Thai–English loan agreement states the principal in figures as 'THB 1,000,000' in English and 'THB 1,500,000' in Thai, while the Thai written words state 'one million two hundred thousand Baht'. The parties' true intent cannot be ascertained. Applying ss 12–14 of the Thai CCC, which amount and language govern?", "options": {"A": "The Thai language text prevails (s 14 CCC), and within it, the written words 'one million two hundred thousand Baht' prevail over figures (s 12 CCC).", "B": "THB 1,000,000 in English, because under s 13 CCC the lowest amount governs whenever there is any inconsistency across different languages or expressions in a commercial contract.", "C": "THB 1,500,000, because figures prevail over written words in commercial loans.", "D": "The contract is void under s 156 CCC because the mismatch proves no meeting of minds."}, "correct": "A", "explanations": {"A": "Correct. Under s 14 CCC, where a document is made in several languages including Thai and intent is unascertainable, the Thai language prevails. Under s 12 CCC, where an amount is expressed in both characters (written words) and figures, the written words govern.", "B": "Incorrect. Section 13 CCC (lowest amount) applies when multiple amounts are expressed in the same form (e.g., multiple written words or multiple figures) and intent is unascertainable; here s 14 resolves the multi-language conflict in favour of Thai, and s 12 resolves words vs figures.", "C": "Incorrect. Under s 12 CCC, expressions in characters (written words) prevail over figures—never the reverse.", "D": "Incorrect. Sections 10–14 CCC are specifically designed to fill interpretive gaps where true intent cannot be discovered, rather than voiding the contract."}}, {"id": 14, "module": "5.3", "topic": "Thailand — Mistake & Fictitious Intentions", "tag": "Core Doctrine", "stem": "Somchai intends to offer his watch for 10,000 Baht, but mistypes '1,000 Baht' in the email. Ananda, genuinely believing 1,000 Baht is the real price, accepts. Separately, Somchai sells a counterfeit watch to Chai, who accepts believing it is genuine. Under the Thai CCC, what is the status of each contract?", "options": {"A": "Both contracts are void under s 156 CCC.", "B": "The first contract (typo) is void under s 156 CCC; the second contract (counterfeit quality) is voidable under s 157 CCC.", "C": "The first contract is voidable under s 157 CCC as a decision-making error; the second contract is void ab initio under s 155 CCC as a fictitious declaration of intention.", "D": "Both contracts are valid and binding because Thai law applies a strict objective test."}, "correct": "B", "explanations": {"A": "Incorrect. A mistake as to an essential quality of a thing falls under s 157 (voidable), not s 156 (void).", "B": "Correct. Section 156 CCC governs mistakes as to an essential element of a juristic act occurring during communication of intention (rendering the contract void). Section 157 CCC governs mistakes as to an essential quality of a person or thing formed during decision-making (rendering the contract voidable). Note also s 155 CCC: if a fictitious contract is invented to conceal another contract, the invented contract is void, while the concealed contract may be enforceable if it meets object, form, and capacity requirements (and fictitiousness cannot be set up against a good-faith third party).", "C": "Incorrect. Section 155 CCC deals with fictitious declarations of intention made with the connivance/collusion of the other party, not unilateral mistake.", "D": "Incorrect. While Thai law balances subjective and objective elements, ss 156 and 157 expressly provide relief for these two categories of mistake."}}, {"id": 15, "module": "5.3", "topic": "Damages, Election & Pre-Contract", "tag": "Core Doctrine", "stem": "In the Turkish Code of Obligations (TCO) share-purchase dispute discussed in the Prewrites, why did the sellers fail to recover 'positive damages' (the delta between the original SPA price and a lower resale price three years later)?", "options": {"A": "Because the TCO strictly prohibits any recovery of positive damages upon wrongful termination.", "B": "Because Turkish law applies the strict common-law factual matrix rule excluding all pre-contractual negotiations from being used to establish or calculate contractual loss.", "C": "Because the sellers failed to immediately elect and notify the respondents that they were renouncing performance and rescinding the SPA under Art 125 TCO, leaving them restricted to delay damages.", "D": "Because punitive damages are mandatory under the TCO instead of compensatory positive damages."}, "correct": "C", "explanations": {"A": "Incorrect. The TCO does provide positive damages (for a one-off SPA in Art 125(2); Art 126 applies only to continuing contracts already being performed) and negative damages (Art 125(3)).", "B": "Incorrect. Civil law systems are actually more expansive (subjective) regarding pre-contractual negotiations, and this was not the reason the claim failed.", "C": "Correct. Under Art 125 TCO, a party seeking positive or negative damages instead of performance must immediately notify/confirm that it has renounced performance and elected rescission; failing to do so deems the party to have insisted on performance, limiting it to delay damages. Moreover, the 3-year-later resale delta matched neither positive (pre-write: Art 126; properly Art 125(2) for an SPA) nor negative (Art 125/3) damages.", "D": "Incorrect. Punitive damages do not exist in most civil law jurisdictions."}}, {"id": 16, "module": "5.3", "topic": "Thailand — Tort & Prescription", "tag": "Core Doctrine", "stem": "A Thai subsidiary of Company X discovers in 2025 that Factory Y secretly dumped toxic waste into a river in 2018, though Company X's parent company in Singapore knew of the dumping in 2020. Under s 448 of the Thai CCC, when does the 1-year tort prescription period begin for Company X's Thai subsidiary?", "options": {"A": "In 2020, because Thai law imputes constructive knowledge from related group entities and parent companies when calculating the one-year tort prescription period under s 448 CCC.", "B": "Never, because environmental torts are exempt from prescription under the Thai CCC.", "C": "In 2018, because s 448 imposes an absolute 1-year bar from the date the tortious act occurred.", "D": "In 2025, when the Thai subsidiary itself acquired actual knowledge of both the tortious act and the identity of the wrongdoer (subject to the 10-year longstop from the act)."}, "correct": "D", "explanations": {"A": "Incorrect. Thai law does not recognise constructive knowledge for limitation periods; knowledge of related entities is not imputed to the claimant.", "B": "Incorrect. Environmental torts are subject to s 448 (though if framed as a continuing wrongful act, the operative date is the last day of the continuing act).", "C": "Incorrect. The 1-year period runs from knowledge of the act and identity, whereas 10 years runs from the date of the tortious act.", "D": "Correct. Under s 448 CCC, a tort claim is barred 1 year from when the injured person knows of both the tortious act and the identity of the person bound to pay compensation, or 10 years from the date of the act (unless a longer criminal prescription applies, or the act is continuing)."}}, {"id": 17, "module": "5.3", "topic": "Indonesia — Civil Litigation & Jurisdiction", "tag": "Core Doctrine & Update", "stem": "After losing a Singapore-seated SIAC arbitration, an Indonesian respondent files an application in the Central Jakarta District Court to annul the award. Which statement is CORRECT?", "options": {"A": "Under Law No. 30 of 1999 (annulment lies only at the seat), Indonesian District Courts lack subject-matter jurisdiction to annul foreign-seated awards; their authority is limited to registration, enforcement, or refusal of enforcement.", "B": "The respondent must wait until the merits of the enforcement hearing before raising an objection to absolute competence.", "C": "The Central Jakarta District Court has absolute competence to annul any international arbitral award involving an Indonesian party under Articles 59 to 64 of Law No. 30 of 1999.", "D": "The Central Jakarta District Court has relative competence only if the respondent's domicile is unknown."}, "correct": "A", "explanations": {"A": "Correct. Case Study 3 in Prewrites: under Law No. 30 of 1999 and the New York Convention, Indonesian District Courts lack absolute competence to annul a foreign-seated award (annulment lies only at the seat; PERMA No. 3 of 2023 Art 24 sets the annulment grounds and 30-day limit but does not itself create this rule). Exequatur lies with the Central Jakarta District Court, or the Supreme Court where the Republic of Indonesia is a party (Art 66(e)).", "B": "Incorrect. Under Art 134 HIR, lack of absolute competence (subject-matter jurisdiction) may be raised at any time and must be decided before the merits (unlike other exceptions under Art 136 HIR).", "C": "Incorrect. Under Arts 59–64 of Law No. 30 of 1999, District Courts can annul domestic awards, NOT foreign-seated awards.", "D": "Incorrect. Where the defendant's domicile and residence are unknown, Art 118(3) HIR sends the suit to the plaintiff's domicile court, not Central Jakarta; in any event relative competence cannot confer absolute competence to annul a foreign-seated award."}}, {"id": 18, "module": "5.3", "topic": "Thailand — Civil Litigation & Courts", "tag": "2023–2026 Update", "stem": "Which statement accurately describes Thailand's court structure and modern civil procedure?", "options": {"A": "Thailand has four specialised Courts of First Instance—Central Labour, IP & International Trade, Tax, and Bankruptcy—all located exclusively in Bangkok with no regional branches anywhere in the Kingdom.", "B": "Thailand's Civil Procedure Code (ss 222/1–222/49) permits court-certified class actions, and the CIOS platform supports e-filings and hybrid hearings.", "C": "Appeals from Thailand's four specialised courts go directly to the Supreme Court, and the Labour Court has only 8 regional branches.", "D": "Under s 4 Thai CPC, a plaintiff may sue only in the court where the defendant is domiciled, regardless of where the cause of action arose."}, "correct": "B", "explanations": {"A": "Incorrect. While most specialised courts sit in Bangkok, labour cases are also heard by nine Regional Labour Courts (Regions 1–9), so relative competence may depend on where the labour dispute arose.", "B": "Correct. Chapter IV of the Thai CPC (ss 222/1–222/49) enables court-certified class actions (used in consumer, securities, and environmental suits), and the Court of Justice's CIOS platform facilitates electronic filings and hybrid hearings.", "C": "Incorrect. Since 1 Oct 2016, appeals from the specialised courts go first to the Court of Appeal for Specialized Cases (further appeal to the Supreme Court only with permission), and there are nine Regional Labour Courts (Regions 1–9) plus the Central Labour Court.", "D": "Incorrect. Under s 4 CPC, the plaintiff may file where the cause of action arises OR where the defendant has a domicile."}}, {"id": 19, "module": "5.3", "topic": "Indonesia — Ex Aequo et Bono", "tag": "Errata Fix", "stem": "Which statement accurately states the legal basis and limits of ex aequo et bono in Indonesian court and arbitration proceedings?", "options": {"A": "Articles 2(2), 5(1), and 10(1) of the Indonesian Civil Code empower judges to decide ex aequo et bono automatically whenever statutory law on the matter is absent or unclear.", "B": "An arbitral tribunal seated in Indonesia has inherent power to decide ex aequo et bono even without party consent, and may override mandatory Indonesian laws (dwingende regels).", "C": "In court, ex aequo et bono is grounded in Law No. 48 of 2009 on Judicial Power, must be pleaded in writing as a secondary remedy (and a court may not refuse to decide merely because the law is absent or unclear, Art 10(1)); in arbitration, it requires express party agreement under Art 56(1) Law No. 30 of 1999.", "D": "Indonesian judges apply ex aequo et bono automatically in every civil suit without any written request from the plaintiff."}, "correct": "C", "explanations": {"A": "Incorrect. First, those provisions sit in Law No. 48 of 2009 on Judicial Power—NOT the Indonesian Civil Code (an errata fix). Second, Art 10(1) prohibits a court from refusing to decide a case because the law is absent or unclear (non liquet); it does not authorise automatic ex aequo et bono relief, which is limited by the ultra petita rule (Art 178(3) HIR).", "B": "Incorrect. Arbitrators have NO authority to decide ex aequo et bono unless expressly agreed by the parties, and even then cannot override mandatory laws (dwingende regels).", "C": "Correct. Law No. 48 of 2009 (Arts 2(2), 5(1), 10(1)) governs judicial duties; ex aequo et bono must be specifically requested in writing as a secondary remedy. For arbitration, Art 56(1) Law No. 30 of 1999 requires express party agreement, and mandatory rules (dwingende regels) still cannot be overridden.", "D": "Incorrect. Ex aequo et bono is not triggered automatically; the plaintiff must plead it in writing as a secondary remedy."}}, {"id": 20, "module": "5.3", "topic": "Discovery & Legal Costs", "tag": "Core Doctrine", "stem": "In Thai civil litigation, a party wishes to obtain a specific contract held by the opposing party and also needs to submit its own list of witnesses and documents. Which procedural rule applies?", "options": {"A": "Broad common-law discovery via Redfern Schedules allows requesting all documents within a two-year date range, and written witness statements must be exchanged at least 30 days before trial.", "B": "Supplementary lists of additional evidence can never be filed after the initial pleadings close.", "C": "Parties have an automatic right to inspect all adverse documents in the opponent's possession, and the losing party must pay full solicitor-and-client legal costs.", "D": "There is no pre-trial discovery or litigation hold; a party must file its evidence/witness list at least 7 days before the first evidence-taking hearing and may only subpoena specific named documents."}, "correct": "D", "explanations": {"A": "Incorrect. Thailand prohibits fishing expeditions and broad date-range requests; Redfern Schedules belong to common-law/international arbitration practice.", "B": "Incorrect. Supplementary lists of additional witnesses or evidence may be submitted within 15 days from the hearing at which evidence was presented.", "C": "Incorrect. There is no mutual duty to disclose adverse documents, and Thai legal costs awarded to the winning party are purely nominal (while Indonesia awards only court/bailiff/clerical costs).", "D": "Correct. Thai CPC imposes no litigation hold or broad discovery. Parties file their list of witnesses and documentary evidence at least 7 days before the evidence-taking hearing (with 15 days for supplementary lists), and may subpoena only specific named, important documents (usually requiring a copy or reference)."}}, {"id": 21, "module": "5.3", "topic": "APAC Privilege — France & South Korea", "tag": "2023–2026 Update", "stem": "Which statement accurately reflects the 2026 statutory privilege reforms in France and South Korea?", "options": {"A": "South Korea's National Assembly passed Article 26-2 of the Attorney-at-Law Act (29 Jan 2026), codifying Attorney-Client Privilege and work-product protection against compelled disclosure or seizure.", "B": "France's Law No. 2026-122 (23 Feb 2026) grants absolute privilege to all in-house counsel emails—including in criminal, tax, and EU competition investigations—without any labelling or training requirements.", "C": "In South Korea, lawyers remain completely unable to refuse search and seizure by authorities because the Korean Law Society's bill was rejected.", "D": "France continues to deny any statutory confidentiality to juristes d'entreprise, relying solely on the Whirlpool court ruling."}, "correct": "A", "explanations": {"A": "Correct. On 29 Jan 2026, South Korea's National Assembly passed Art 26-2 of the Attorney-at-Law Act (promulgated 19 Feb 2026, in force 20 Feb 2027; complemented by SC Order 2024-Mo-730 of 20 Feb 2026), reversing the old position and codifying ACP and work-product protection against compelled disclosure or seizure.", "B": "Incorrect. French Law No. 2026-122 requires a Master's in Law + ethics training, personalised legal advice addressed to management/governance bodies, and the label 'Confidentiel – consultation juridique – juriste d'entreprise', and is not opposable in criminal or tax proceedings or in investigations by EU authorities themselves (it takes effect on 1 Jan 2027).", "C": "Incorrect. That reflects the outdated pre-2026 position in the unamended Prewrites ('news in March this year').", "D": "Incorrect. France enacted Law No. 2026-122 on 23 Feb 2026 (validated with interpretive reservations by the Constitutional Council; in force 1 Jan 2027), establishing statutory confidentiality for juristes d'entreprise."}}, {"id": 22, "module": "5.3", "topic": "APAC Privilege — India, SG, HK, AU", "tag": "2023–2026 Update", "stem": "A multinational group with a Singapore-incorporated parent seeks advice from its central Singapore in-house counsel (employed by the parent) for an Indian subsidiary, and also engages an external Indian advocate. How do Singapore and Indian privilege laws apply?", "options": {"A": "In Singapore, legal advice privilege never extends to communications with third parties unless they are mere conduits, and in-house counsel must prove separate employment contracts with each subsidiary.", "B": "Under s 128A(4) of Singapore's Evidence Act 1893, the central in-house counsel is deemed employed by all related corporations; in India, under the BSA 2023 and In Re: Summoning Advocates (2025 INSC 1275), full s 132 ACP shields external advocates while salaried in-house counsel get no s 132 privilege (s 134 covers only their communications with the employer's legal adviser).", "C": "In India, the Indian Evidence Act 1872 remains in force and grants identical s 126 privilege to both salaried in-house counsel and external advocates.", "D": "Unlike Singapore, Hong Kong courts dispense with the need to prove an employment relationship for in-house counsel across related group companies."}, "correct": "B", "explanations": {"A": "Incorrect. Singapore departs from English law by protecting third-party communications under the dominant purpose test (beyond mere conduits; SGCA obiter endorsement of the Pratt Holdings approach in Skandinaviska [2007] 2 SLR(R) 367) and enacted s 128A(4) specifically so MNCs do not have to prove separate employment for each related entity.", "B": "Correct. Singapore's s 128A(4) Evidence Act deems group in-house counsel employed by each related corporation. In India, the Bharatiya Sakshya Adhiniyam 2023 (eff. 1 Jul 2024, ss 132–134) replaced the Evidence Act 1872, and 2025 INSC 1275 confirmed full s 132 ACP is limited to external advocates (salaried in-house counsel get no s 132 privilege; s 134 covers only their communications with the employer's legal adviser, not employer–in-house communications).", "C": "Incorrect. The Indian Evidence Act 1872 was replaced by the BSA 2023 on 1 July 2024, and 2025 INSC 1275 excluded salaried in-house counsel from s 132.", "D": "Incorrect. In Hong Kong, the employment relationship between the in-house counsel and the corporate employer must be proven in each instance (unlike Singapore's s 128A(4) deeming provision)."}}, {"id": 23, "module": "5.3", "topic": "Indonesia — Privilege & Confidentiality", "tag": "Core Doctrine", "stem": "Which of the following statements about lawyer–client confidentiality in Indonesia is INCORRECT?", "options": {"A": "Under Law No. 18 of 2003 (Advocate Law), licensed Indonesian advocates must keep client communications confidential even after the relationship ends (whether licensed in-house counsel are covered is unsettled).", "B": "Foreign lawyers practising in Indonesia are bound by confidentiality obligations under the Indonesian Advocate Code of Conduct.", "C": "Indonesia recognises a broad concept of partial waiver, allowing clients to disclose privileged advice to regulators without losing confidentiality against third parties.", "D": "Anti-corruption authorities (such as the KPK) and anti-money-laundering/anti-terrorism-financing laws can override advocate confidentiality and compel document seizure."}, "correct": "C", "explanations": {"A": "Incorrect (i.e. true statement). Licensed advocates under Law No. 18 of 2003 owe a continuing duty of confidentiality even post-retainer; whether licensed in-house counsel can rely on Art 19 is unsettled, but unlicensed in-house employees cannot.", "B": "Incorrect (i.e. true statement). The Code of Conduct of the Indonesian Advocate Organisation extends confidentiality obligations to foreign lawyers practising in Indonesia.", "C": "Correct (i.e. this statement is INCORRECT). Indonesian law does NOT recognise the concept of partial waiver; copying additional parties or disclosing to third parties risks losing confidentiality.", "D": "Incorrect (i.e. true statement). Authorities like the KPK, AML/CFT statutes, and Criminal Code obstruction-of-justice provisions can compel disclosure or override confidentiality (under the new KUHAP, Law No. 20 of 2025 in force 2 Jan 2026, an advocate's documents may be seized only with consent or the District Court chair's special permission unless a statute provides otherwise — Art 129(2))."}}, {"id": 24, "module": "5.3", "topic": "Thailand — Privilege & Confidentiality", "tag": "Core Doctrine", "stem": "During a Thai court proceeding, a client attempts to rely on the Thai Civil Procedure Code and Penal Code to refuse producing an email containing legal advice from its external Thai lawyer. How will the Thai court treat this refusal?", "options": {"A": "The client has an absolute fundamental right to withhold the email as legal advice privilege, which the Thai court has no procedural discretion to override or inspect in accordance with the general statutory framework and judicial practice.", "B": "If the dispute is in arbitration, the arbitral tribunal itself has full statutory power under the Thai Arbitration Act to compel disclosure directly.", "C": "The refusal is valid only if the email was explicitly stamped 'Privileged and Confidential' at the time of creation.", "D": "The right to refuse disclosure belongs to the licensed lawyer—not the client—and the Thai court retains overriding discretion to compel disclosure if it deems the refusal unreasonable."}, "correct": "D", "explanations": {"A": "Incorrect. Unlike England & Wales, Thailand does not recognise legal privilege as an absolute fundamental human right.", "B": "Incorrect. A Thai arbitral tribunal is not a court and has no authority to compel disclosure of confidential information; it must seek the Thai court's assistance.", "C": "Incorrect. Thai law does not require specific labelling for protection to attach—protection depends on the confidential nature of the content, not format or stamps (though labelling is good practice).", "D": "Correct. Under Thai law (CPC s 92, Criminal PC s 231, Penal Code, Lawyers Council Regulation 1986), the right to refuse disclosure belongs to the lawyer (not the client), and the court has overriding power to summon and compel disclosure if refusal lacks reasonable grounds."}}, {"id": 25, "module": "5.4", "topic": "Nature of Conflict of Laws", "tag": "Core Doctrine", "stem": "Which statement accurately describes the nature of Conflict of Laws in Singapore?", "options": {"A": "It is a body of domestic 'secondary rules' that selects the law of a State (not non-state soft law) on an issue-by-issue basis.", "B": "It is a body of supranational public international law standing outside Singapore's domestic legal system.", "C": "It contains substantive rules of contract, tort, and property law that automatically replace domestic Singapore law whenever a foreign party or cross-border transaction is involved.", "D": "Once a Singapore court has jurisdiction over a dispute, it must apply Singapore substantive law to all issues."}, "correct": "A", "explanations": {"A": "Correct. Conflict of Laws consists of domestic secondary rules selecting which State's substantive law (never non-state model laws or soft law) governs each precise issue.", "B": "Incorrect. Conflict of Laws is private international law within Singapore's domestic legal system, not public international law applied by international courts.", "C": "Incorrect. It does not contain substantive contract or tort rules; it points to the applicable domestic or foreign lex causae.", "D": "Incorrect. Jurisdiction (whether a Singapore court can/should hear a case) is distinct from choice of law (which State's law governs the merits)."}}, {"id": 26, "module": "5.4", "topic": "Choice of Law — Contract", "tag": "Core Doctrine", "stem": "C (in Country X) sells goods to D1 (in Country Y) for payment upon delivery in Y, under a contract with no express choice-of-law clause. D2 (in Country X) guarantees D1's payment obligations under a separate guarantee with no choice-of-law clause. C sues D2 in Singapore. Under Pacific Recreation, what is the governing law of the guarantee?", "options": {"A": "Country X law, because both C and D2 reside and carry on business in Country X, which outweighs the governing law of D1's underlying sale contract.", "B": "Country Y law, because it is the governing law of the related underlying debt contract.", "C": "Singapore law, because it is the lex fori.", "D": "Country X law, because English was used as the language of the guarantee."}, "correct": "B", "explanations": {"A": "Incorrect. In transnational contracts, residence of the parties is less weighty than the governing law of a closely related underlying transaction.", "B": "Correct. Under Pacific Recreation's implied/objective choice-of-law stages, the underlying sale contract is governed by Country Y law (place of performance/delivery and payment in Y). Because a guarantee hinges on the underlying debt contract, the governing law of the related transaction is a decisive factor pointing to Country Y law (matching SILE Sample Q2).", "C": "Incorrect. The lex fori does not govern substantive contractual obligations merely because suit is filed in Singapore.", "D": "Incorrect. Internationalised commercial languages (like English) and currencies (like USD) carry very little weight under Pacific Recreation."}}, {"id": 27, "module": "5.4", "topic": "Choice of Law — Contract Scope & Bona Fide", "tag": "Core Doctrine & Errata", "stem": "Under Singapore's contract choice-of-law rules, which statement is CORRECT?", "options": {"A": "An express choice-of-law clause is invalid unless the chosen law has a strong factual connection to the parties or transaction.", "B": "Contract formation and agency are governed directly by the putative express choice-of-law clause in the disputed contract without any separate three-stage choice-of-law inquiry.", "C": "Under Peh Teck Quee, an express choice of law is valid even without factual connection, unless chosen solely to evade a foreign law (not bona fide and legal).", "D": "Capacity to contract is governed exclusively by the lex fori of Singapore."}, "correct": "C", "explanations": {"A": "Incorrect. Express choice-of-law clauses are generally enforced even when the chosen law has zero factual connection to the dispute.", "B": "Incorrect. Using the contract's own clause to decide if the contract was formed is circular; formation and agency are governed by a separate, similar 3-stage rule (Solomon Lew).", "C": "Correct. Under Peh Teck Quee v Bayerische Landesbank Girozentrale [1999] 3 SLR(R) 842 (note Prewrites spelling errata), an express choice is valid provided it is 'bona fide and legal'—meaning it was not chosen solely to evade another law's operation.", "D": "Incorrect. Capacity is governed either by the 3-stage contract rule or by the law of the defendant's domicile—not the lex fori."}}, {"id": 28, "module": "5.4", "topic": "Choice of Law — Tort (Double Actionability)", "tag": "Core Doctrine", "stem": "A Singapore company manufactures a defective turbine in Germany and sells it to a buyer in Singapore, where the turbine explodes and causes financial loss. Separately, a Malaysian company sends a fraudulent email from Kuala Lumpur that is received and acted upon by an investor in Singapore. What is the lex loci delicti for each tort?", "options": {"A": "Singapore for the turbine negligence claim (where the financial loss and physical damage occurred); Malaysia for the misrepresentation claim (where the email was drafted and dispatched).", "B": "Germany for the turbine claim; Malaysia for the misrepresentation claim.", "C": "Singapore for both claims, because Singapore is the lex fori and place of financial loss.", "D": "Germany for the turbine negligence claim (where negligent manufacture occurred); Singapore for the misrepresentation claim (where it was received and acted upon)."}, "correct": "D", "explanations": {"A": "Incorrect. This reverses both tests: Man Diesel holds negligence occurs where the negligent conduct happened (not where damage was suffered), and JIO Minerals holds misrepresentation occurs where received and acted upon.", "B": "Incorrect. For misrepresentation, the place of receipt and reliance—not dispatch—is the substance of the tort (JIO Minerals). For conspiracy, EFT Holdings applies a 5-factor test (conspirators' identity/location, where agreements occurred, concerted acts, claimant's location, and where losses were suffered).", "C": "Incorrect. Place of damage does not determine the lex loci delicti for negligence (Man Diesel).", "D": "Correct. Under the 'substance of the tort' test, negligence occurs where the allegedly negligent conduct happened (Germany, per Man Diesel), while misrepresentation occurs where the representation was received and acted upon (Singapore, per JIO Minerals)."}}, {"id": 29, "module": "5.4", "topic": "Choice of Law — Flexible Exception", "tag": "Core Doctrine", "stem": "When will a Singapore court invoke the flexible exception under Rickshaw Investments to disapply one or both limbs of the double actionability rule?", "options": {"A": "Only where the disapplied law (lex fori, lex loci delicti, or both) is purely fortuitous AND applying double actionability would cause injustice and unfairness, assessed issue by issue.", "B": "Whenever the foreign lex loci delicti awards lower compensatory damages than Singapore law or lacks a corresponding statutory remedy available in the forum in accordance with the general statutory framework and judicial practice.", "C": "Whenever the plaintiff is domiciled in Singapore and prefers Singapore tort law to apply.", "D": "Automatically in all multi-jurisdictional conspiracy claims."}, "correct": "A", "explanations": {"A": "Correct. Under Red Sea Insurance and Rickshaw Investments, the flexible exception is rarely and strictly applied: the disapplied law(s) must be purely fortuitous/coincidental such that double actionability would lead to injustice, with each issue segregated.", "B": "Incorrect. Mere differences in quantum of damages do not trigger the flexible exception.", "C": "Incorrect. A plaintiff's domicile alone does not render the lex loci delicti fortuitous.", "D": "Incorrect. Conspiracy claims use the 5-factor EFT Holdings test to find the lex loci delicti, and double actionability remains the default rule."}}, {"id": 30, "module": "5.4", "topic": "Limits on Choice of Law — Procedure", "tag": "Core Doctrine", "stem": "In a Singapore trial governed by Indonesian substantive law (lex causae), which of the following issues is governed by Indonesian law rather than Singapore law (lex fori)?", "options": {"A": "Admissibility of hearsay evidence and evidential presumptions.", "B": "The heads and remoteness of contractual damages and the applicable limitation period (unless contrary to public policy, e.g. undue hardship).", "C": "Whether an equitable Mareva injunction should be issued by the Singapore court.", "D": "Whether the defendant was properly served outside Singapore under Order 8 r 1 of the Rules of Court 2021 and Practice Direction 63(2)."}, "correct": "B", "explanations": {"A": "Incorrect. Evidential rules (admissibility, weight, presumptions) are procedural and governed exclusively by the lex fori (Singapore law).", "B": "Correct. Heads/remoteness of damages are substantive (lex causae); quantification is traditionally procedural (lex fori), and Goh Suan Hee criticised that rule but left it open. Under ss 3–4 of the Foreign Limitation Periods Act 2012, limitation is governed by the lex causae unless that would conflict with public policy, including undue hardship (s 4(2)).", "C": "Incorrect. Specific remedies like injunctions are governed by the lex fori.", "D": "Incorrect. Service and jurisdiction are procedural matters governed by the lex fori."}}, {"id": 31, "module": "5.4", "topic": "Limits on Choice of Law — Mandatory Rules & Public Policy", "tag": "Core Doctrine", "stem": "A contract expressly governed by Foreign Law Z contains a clause valid under Foreign Law Z, but Foreign Law Z also has a statutory rule barring claims by persons of a particular race. How will a Singapore court apply the public policy exception?", "options": {"A": "Strike down the entire contract as void for illegality and replace Foreign Law Z completely with domestic Singapore contract law across every issue.", "B": "Enforce the discriminatory rule because choice-of-law rules prioritise party autonomy over human rights.", "C": "Disapply only the discriminatory foreign rule as if it did not exist, while continuing to apply the rest of Foreign Law Z as the lex causae.", "D": "Apply the JIO Minerals 'regulatory or protective' test to decide if the foreign rule is a forum mandatory rule."}, "correct": "C", "explanations": {"A": "Incorrect. The public policy exception does not displace the entire lex causae; it only excises the repugnant rule.", "B": "Incorrect. Fundamental human rights violations trigger the public policy exception.", "C": "Correct. Under Burswood Nominees and Oppenheimer v Cattermole, when a specific rule of the foreign lex causae violates Singapore's fundamental public policy (e.g., racial/religious/gender discrimination or piercing separate legal personality), the Singapore court treats that specific rule as non-existent while retaining the foreign governing law.", "D": "Incorrect. The JIO Minerals test determines whether a Singapore statute is an implied forum mandatory rule, not whether a foreign rule violates public policy."}}, {"id": 32, "module": "5.4", "topic": "Jurisdiction — Service In", "tag": "Core Doctrine", "stem": "Under s 16(1)(a)(i) of the SCJA, when will a Singapore court have existence of jurisdiction over a corporate or individual defendant via service in Singapore?", "options": {"A": "I and III only.", "B": "I, II and III only.", "C": "I, III and IV only.", "D": "All of the following: (I) foreign individual served while transiting at Changi Airport; (II) foreign company with a fixed-place agent carrying on business in SG for sufficient time; (III) SG-incorporated company; (IV) foreign company that merely had a one-day trade booth in SG two years ago."}, "correct": "B", "explanations": {"A": "Incorrect. Statement II is also valid under ss 368/376 CA and Adams v Cape Industries.", "B": "Correct. (I) Fleeting physical presence suffices for individuals if served in SG (Burgundy); (II) a foreign company carrying on business via an agent at a fixed place in SG for sufficient time is present (Adams v Cape Industries); (III) a SG-incorporated company is present (s 387 CA). (IV) Historical/brief past presence at the time of the cause of action does not establish presence at the time of service (matching SILE Sample Q3).", "C": "Incorrect. Past business presence when the cause of action arose (IV) does not create presence at the time of service.", "D": "Incorrect. Statement IV fails because presence/carrying on business must exist at the time of service."}}, {"id": 33, "module": "5.4", "topic": "Jurisdiction — Spiliada Framework", "tag": "Core Doctrine", "stem": "In a service-in case where the defendant applies to stay Singapore proceedings on forum non conveniens grounds, how are the burdens of proof allocated under the two stages of Spiliada?", "options": {"A": "Stage 1: Defendant must prove another forum is clearly more appropriate than Singapore. Stage 2: Claimant must prove a real and material risk of injustice in that foreign forum.", "B": "Stage 1: Claimant must prove Singapore is the natural forum; Stage 2: Defendant must prove the foreign forum will provide substantial justice without undue delay in accordance with the general statutory framework and judicial practice.", "C": "Defendant bears the burden of proof at both Stage 1 and Stage 2.", "D": "Claimant bears the burden of proof at both Stage 1 and Stage 2."}, "correct": "A", "explanations": {"A": "Correct. In service-in cases, trial prima facie proceeds in Singapore: at Stage 1, the defendant bears the burden of showing Singapore is forum non conveniens; if discharged, at Stage 2 the claimant bears the burden of proving a real and material risk of injustice (e.g., severe delays, personal safety threats, breakdown of law and order) in the foreign court.", "B": "Incorrect. That reverses Stage 1 (the claimant only bears the Stage 1 burden in service-out cases) and misstates Stage 2.", "C": "Incorrect. At Stage 2, the claimant—not the defendant—bears the burden of proving denial of substantial justice.", "D": "Incorrect. In service-in cases, the defendant bears the Stage 1 burden."}}, {"id": 34, "module": "5.4", "topic": "Jurisdiction — 2024–2026 Spiliada Updates", "tag": "2023–2026 Update", "stem": "Which statement accurately reflects the 2024–2026 Singapore decisions on forum non conveniens (Spiliada)?", "options": {"A": "In The 'Sea Justice' [2024] SGCA 32, the Court of Appeal held that losing Singapore's higher maritime limitation of liability cap constitutes a denial of substantial justice at Stage 2.", "B": "In The 'Sea Justice' [2024] SGCA 32, losing a higher Singapore limitation cap was held NOT to be a legitimate juridical advantage at Stage 2; in Twitter Asia Pacific [2026] SGHC 134 (a service-out case), far-advanced overlapping Texas proceedings and US-located evidence made Texas clearly more appropriate, so permission to serve out was set aside.", "C": "In Twitter Asia Pacific v Media Matters [2026] SGHC 134, the court refused a stay because parallel US litigation involving the parent company is irrelevant at Stage 1.", "D": "In City Spark [2025] SGHC 25, the court stayed a Singapore WhatsApp defamation claim solely because enforcement in the US might be difficult."}, "correct": "B", "explanations": {"A": "Incorrect. The 'Sea Justice' [2024] SGCA 32 held the opposite—losing Singapore's higher cap is not a legitimate juridical advantage at Stage 2, so the (unappealed) stay was not made conditional on keeping the Singapore security.", "B": "Correct. Both The 'Sea Justice' [2024] SGCA 32 and Twitter Asia Pacific [2026] SGHC 134 (a service-out set-aside, not a stay) are accurately stated (contrast City Spark [2025] SGHC 25, where Choo Han Teck J refused a stay for WhatsApp messages received in Singapore with local witnesses).", "C": "Incorrect. In Twitter Asia Pacific [2026] SGHC 134, Low Siew Ling JC upheld the setting aside of service-out permission (not a stay) because Texas was clearly more appropriate, given the far-advanced overlapping Texas proceedings brought by the US parent and the US-located evidence. Also note Vanbo Investments Pte Ltd v ph AG [2026] SGHC 65, where the court set aside an ex parte worldwide Mareva injunction for non-disclosure and stayed proceedings to respect fragmented Zurich/ICC clauses.", "D": "Incorrect. In City Spark [2025] SGHC 25, the court refused a stay and held US enforcement difficulties did not displace Singapore as natural forum."}}, {"id": 35, "module": "5.4", "topic": "Service Out & Hague Convention", "tag": "2023–2026 Update", "stem": "Since the Hague Service Convention 1965 entered into force for Singapore on 1 December 2023, how must a foreign litigant in another Contracting State serve originating process on a defendant in Singapore?", "options": {"A": "Via direct international postal mail or diplomatic/consular channels into Singapore, as Singapore made no objections or declarations under Articles 8 or 10.", "B": "By emailing the defendant directly without court leave under O 8 r 1(3) ROC 2021.", "C": "Through Singapore's Central Authority (Ministry of Law) under Article 5, because Singapore objected under Articles 8 and 10.", "D": "Service into Singapore is prohibited unless the defendant has already filed a merits defence."}, "correct": "C", "explanations": {"A": "Incorrect. Singapore specifically objected under Article 8 (barring foreign diplomatic/consular service save on nationals of the sending state) and Article 10 (barring direct postal or judicial-officer channels).", "B": "Incorrect. O 8 r 1(3) applies only where a contract expressly provides for service out in a particular manner.", "C": "Correct. From 1 December 2023, inbound service into Singapore under the Hague Service Convention 1965 must go through Singapore's Central Authority (Ministry of Law) under Article 5 (while outbound service under Article 3 goes from the Singapore Registrar to the foreign Central Authority under O 8 r 4A, other O 8 r 2 methods remaining available subject to the receiving State's objections).", "D": "Incorrect. Foreign litigants can serve defendants in Singapore via the MinLaw Central Authority channel; separately, filing merits defences waives, by election, the right to a forum non conveniens stay (Exchange Union [2026] SGHC 124)."}}, {"id": 36, "module": "5.4", "topic": "Service Out — PD 63(3) & Crypto Situs", "tag": "2023–2026 Update", "stem": "A claimant seeks leave under O 8 r 1 ROC 2021 and PD 63(3) to serve a foreign defendant out of Singapore in a dispute over decentralised cryptoassets, and also brings a battery claim (actionable per se) for an assault committed abroad that caused medical expenses in Singapore. Which statement is CORRECT?", "options": {"A": "Under Cheong Jun Yoong v Three Arrows Capital [2024] SGHC 21, decentralised cryptoassets have no territorial situs, so PD 63(3) property nexus can never apply to them.", "B": "Cryptoasset situs is determined solely by the location of the blockchain's majority mining nodes.", "C": "For battery, the claimant must invoke PD 63(3)(f)(i) even if the assault occurred abroad, because medical expenses in Singapore count as the tortious act.", "D": "Under Cheong Jun Yoong [2024] SGHC 21, cryptoasset situs is the residence of the private-key controller; for battery (actionable per se), the claimant invokes the second limb of PD 63(3)(f)(ii) (recovery of damages for damage suffered in SG)."}, "correct": "D", "explanations": {"A": "Incorrect. In Cheong Jun Yoong [2024] SGHC 21 (permission to appeal refused: [2024] SGHC(A) 10), the High Court established a clear situs rule for decentralised cryptoassets.", "B": "Incorrect. The court rejected decentralised node-location approaches in favour of the private-key controller's residence.", "C": "Incorrect. PD 63(3)(f)(i) requires an act or omission in Singapore; suffering consequential medical expenses in SG is damage, not the tortious act.", "D": "Correct. Cheong Jun Yoong anchors cryptoasset situs at the residence of the person exercising effective control over the private key. For torts actionable per se (like battery/trespass where damage is not an element), the claimant invokes the PD 63(3)(f)(ii) limb for recovery of damages for damage suffered in Singapore (limited to SG damage)."}}, {"id": 37, "module": "5.4", "topic": "Jurisdiction Clauses — Strong Cause", "tag": "Core Doctrine", "stem": "Two parties enter a contract with an exclusive Singapore jurisdiction clause (without an express service-out mechanism). When the defendant applies to stay Singapore proceedings in favour of Country Z, key witnesses located in Country Z—whose location was fully known to both parties when signing the contract—refuse to travel to Singapore. Under Vinmar Overseas, how will the Singapore court rule?", "options": {"A": "Refuse the stay unless the defendant shows strong cause: factors foreseeable at contracting carry little weight, and Vinmar's recognised grounds include abuse of process or denial of justice.", "B": "Grant the stay because witness unavailability in Country Z is a weighty Spiliada factor that outweighs an exclusive Singapore jurisdiction clause in accordance with the general statutory framework and judicial practice.", "C": "Automatically refuse the stay without any strong cause inquiry because Singapore courts never stay cases with a Singapore jurisdiction clause.", "D": "Grant the stay because the clause lacked an express service-out provision under O 8 r 1(3)."}, "correct": "A", "explanations": {"A": "Correct. The strong cause test applies to an exclusive Singapore clause: only unforeseeable factors carry significant weight, and strong cause is shown on grounds such as abuse of process (e.g. prolonging proceedings to avoid conceded liability) or denial of justice (Vinmar: at least two grounds; abuse of process is not an extra hurdle).", "B": "Incorrect. Under the stricter strong cause test (Vinmar Overseas), factors foreseeable at the time of contracting (like known witness locations) carry very little weight.", "C": "Incorrect. Strong cause governs exercise even where the contract provides for service out (O 8 r 1(3) only removes the need for approval); only a chosen court under the CCAA 2016 cannot decline on forum grounds (s 11(2)).", "D": "Incorrect. Lacking an O 8 r 1(3) service-out clause simply means the court’s approval is required to serve out under PD 63(3)(d)(iv)/(r); the strong cause test applies either way (an O 8 r 1(3) clause only removes the need for approval to serve out)."}}, {"id": 38, "module": "5.4", "topic": "Non-Exclusive, Asymmetric & CCAA Clauses", "tag": "2023–2026 Update", "stem": "Which statement accurately compares non-exclusive jurisdiction clauses (NEJCs), asymmetric jurisdiction clauses, and the Choice of Court Agreements Act 2016 (CCAA)?", "options": {"A": "Under Shanghai Turbo, a Singapore court applies the Natural Forum test regardless of whether the NEJC names Singapore or a foreign court.", "B": "Under Shanghai Turbo, a Singapore NEJC triggers the Strong Cause test while a foreign NEJC triggers the Natural Forum test; meanwhile, both Singapore courts and the CJEU (Società Italiana Lastre, 2025) uphold valid asymmetric jurisdiction clauses.", "C": "Under the CCAA 2016, a jurisdiction clause naming a Convention state is presumed non-exclusive unless stated otherwise, and the common-law Strong Cause test still applies.", "D": "Designating the 'High Court of Singapore' under the CCAA 2016 automatically excludes the Singapore International Commercial Court (SICC)."}, "correct": "B", "explanations": {"A": "Incorrect. Shanghai Turbo creates a forum bias: SG NEJC = Strong Cause test; foreign NEJC = Natural Forum test.", "B": "Correct. Shanghai Turbo applies different tests depending on whether the NEJC points to SG or abroad, and the CJEU in Società Italiana Lastre (C-537/23, 27 Feb 2025) aligned with Singapore, which generally gives asymmetric clauses effect (Wilson Taylor [2017] SGCA 32), in upholding conditional asymmetric (unilateral option) jurisdiction clauses — though an asymmetric clause is not an exclusive choice of court agreement under the CCAA (CHLOE V [2022] SGHCR 9).", "C": "Incorrect. Under CCAA 2016, a clause naming one Convention state is deemed exclusive unless expressly stated otherwise, and there is no strong cause test (a chosen Singapore court cannot decline on forum grounds, s 11(2); a non-chosen court must stay subject to the five s 12(1) exceptions).", "D": "Incorrect. Under CCAA 2016, designating the Singapore High Court includes the SICC unless expressly excluded."}}, {"id": 39, "module": "5.4", "topic": "Submission by Conduct", "tag": "2023–2026 Update", "stem": "Which of the following actions by a foreign defendant in Singapore High Court proceedings does NOT amount to submission by conduct under s 16 SCJA and Reputation Administration?", "options": {"A": "Filing a substantive defence on the merits in Singapore proceedings, even while expressly reserving the right to argue forum non conveniens at a later interlocutory stage.", "B": "Applying to the Singapore court for an interim protective injunction in its own favour to preserve funds for costs before trial.", "C": "Contesting the claimant's application for an interim injunction on the ground that the Singapore court lacks or should not exercise jurisdiction.", "D": "Contesting the claimant's summary judgment application on the merits."}, "correct": "C", "explanations": {"A": "Incorrect. Filing a defence on the merits is classic submission by conduct (Reputation Administration), which goes to the existence of jurisdiction; separately, it ordinarily waives by election the right to a forum non conveniens stay (Exchange Union v Wo Qi [2026] SGHC 124).", "B": "Incorrect. Invoking the court's procedural powers to grant an interim injunction preserving the status quo for trial implies acceptance of a Singapore trial.", "C": "Correct. Merely contesting an interim injunction obtained by the claimant is consistent with objecting to Singapore's jurisdiction (unlike seeking an affirmative interim injunction in the defendant's own favour). Similarly, filing a notice to contest (O 6 r 6(4)) or challenging existence/exercise of jurisdiction (O 6 r 7(6)) is not submission.", "D": "Incorrect. Contesting summary judgment on the merits admits the court's jurisdiction to decide the merits."}}, {"id": 40, "module": "5.4", "topic": "Anti-Suit Injunctions & s 4(10A) CLA", "tag": "2023–2026 Update & Errata", "stem": "Which statement about Anti-Suit Injunctions (ASIs) and s 4(10A) of the Civil Law Act 1909 (CLA) is CORRECT?", "options": {"A": "Section 4(10A) of the Civil Law Act 1909 has never been enacted by Parliament and remains a purely theoretical proposal not yet mooted in the courts.", "B": "A Singapore court will readily grant a contractual ASI to restrain proceedings in Country B whenever they breach an exclusive jurisdiction clause choosing Country A.", "C": "An ASI is issued directly against the foreign court itself, ordering the foreign judge to dismiss the action.", "D": "Section 4(10A) CLA is in force (eff. April 2022), empowering Singapore courts to grant freestanding interim relief (e.g., Mareva injunctions) in aid of foreign court proceedings, though not yet applied to ASIs; contractual ASIs require a clause choosing Singapore courts."}, "correct": "D", "explanations": {"A": "Incorrect. s 4(10A) CLA WAS enacted (eff. 1 April 2022), overcoming Bi Xiaoqiong [2019] SGCA 50 (the pre-write's 'not been mooted' note refers only to freestanding ASIs, not to s 4(10A) itself).", "B": "Incorrect. Under Akai, Singapore courts will not act as 'international busybodies' to police breaches of foreign jurisdiction clauses between two foreign courts.", "C": "Incorrect. An ASI is an in personam order issued against the individual/party before the foreign court (enforceable by contempt), not against the foreign court.", "D": "Correct. Section 4(10A) CLA is in force for freestanding interim relief (like Mareva injunctions) in aid of foreign proceedings, though not yet used for ASIs (it removes the need for a Singapore cause of action, not in personam jurisdiction over the defendant; amenability under Lakshmi Factor 1 remains the course baseline). Contractual ASIs require a Singapore-selecting clause (Sun Travels)."}}, {"id": 41, "module": "5.4", "topic": "ASI — Exceptions & Non-Contractual ASI", "tag": "Core Doctrine", "stem": "Party A and Party B have a contract with an exclusive Singapore jurisdiction clause. Party B sues in Country X. Party A spends 14 months actively pleading the merits in Country X without objecting to jurisdiction, and only applies to the Singapore court for an ASI two weeks before the Country X trial. Will the Singapore court grant the ASI?", "options": {"A": "No. Under Sun Travels, even with a Singapore jurisdiction clause, an ASI will be denied if the applicant unreasonably delayed while foreign proceedings reached an advanced merits stage.", "B": "Yes, because contractual ASIs are granted strictly as of right to enforce party autonomy regardless of how long the applicant delayed in foreign merits proceedings in accordance with the general statutory framework and judicial practice.", "C": "Yes, because waiting until the foreign court schedules trial is never unreasonable delay.", "D": "No, because non-contractual ASIs require proving comity was breached."}, "correct": "A", "explanations": {"A": "Correct. Under Sun Travels, equitable relief is refused where the applicant unreasonably delays and allows foreign proceedings to reach an advanced merits stage (unlike reasonable delay where the applicant strenuously objected to jurisdiction and the foreign court decides jurisdiction together with merits).", "B": "Incorrect. Sun Travels establishes two exceptions where a contractual ASI is denied: strong cause, or unreasonable delay with advanced foreign proceedings.", "C": "Incorrect. Actively pleading the merits for 14 months without jurisdictional objection is classic unreasonable delay.", "D": "Incorrect. This is a contractual ASI (based on a Singapore jurisdiction clause), not a non-contractual ASI."}}, {"id": 42, "module": "5.4", "topic": "ASI — Non-Parties & Arbitral Seat", "tag": "2023–2026 Update", "stem": "Under Asiana Airlines v Gate Gourmet Korea [2024] SGCA(I) 8 and MSA Global v Engineering Projects (India) [2025] SGHC 199, when will a Singapore court grant an ASI?", "options": {"A": "Against any non-party to an arbitration agreement so long as the applicant demonstrates a 'sufficient interest' in having all related disputes heard in a single forum.", "B": "To restrain a party's claims against non-parties only where the clause, properly construed, covers those claims or suing the non-party is really a bypass of the clause (rejecting 'sufficient interest'); and permanently to restrain foreign court proceedings aimed at derailing a Singapore-seated arbitration.", "C": "Never against non-parties under any circumstances, and never to protect an ICC arbitration seated in Singapore.", "D": "Only on a temporary interim basis, as Singapore courts lack jurisdiction to issue permanent ASIs."}, "correct": "B", "explanations": {"A": "Incorrect. The SGCA(I) in Asiana Airlines [2024] SGCA(I) 8 explicitly rejected the broad 'sufficient interest' test.", "B": "Correct. Asiana Airlines [2024] SGCA(I) 8 tightened non-party ASI boundaries (rejecting 'sufficient interest'), while MSA Global [2025] SGHC 199 reaffirmed permanent ASIs to protect Singapore-seated arbitrations from foreign anti-arbitration suits.", "C": "Incorrect. Claims against non-parties can be restrained in the two Asiana situations (clause covers them, or bypass of the clause), and MSA Global [2025] SGHC 199 granted a permanent ASI protecting a SG-seated ICC arbitration.", "D": "Incorrect. MSA Global [2025] SGHC 199 specifically granted a permanent ASI."}}, {"id": 43, "module": "5.4", "topic": "Foreign Judgments — Jurisdiction & REFJA", "tag": "2023–2026 Update & Errata", "stem": "A claimant obtains a judgment in Country Z against a Singapore company after serving the Singapore company out of Country Z based solely on a Country Z 'contract breached in Country Z' rule (analogous to PD 63(3)(e)). The Singapore company never appeared or submitted in Country Z and had no presence there. Can the judgment be recognised at common law in Singapore, and what happened to RECJA 1921?", "options": {"A": "Yes, because Singapore recognises foreign courts exercising long-arm nexus jurisdiction akin to PD 63(3); meanwhile, RECJA 1921 remains the primary statute for Commonwealth judgments.", "B": "No, because at common law a foreign court has jurisdiction only if the defendant was physically served inside Country Z.", "C": "No, because at common law (Giant Light) international jurisdiction requires claimant status, presence at commencement (service not required per Pemberton v Hughes), submission, or a jurisdiction clause—not a PD 63(3)-type nexus. Meanwhile, RECJA was repealed on 1 March 2023 and consolidated into REFJA 1959.", "D": "Yes, under the Choice of Court Agreements Act 2016 even without any jurisdiction clause."}, "correct": "C", "explanations": {"A": "Incorrect. Common-law recognition does NOT mirror PD 63(3) service-out nexuses, and RECJA 1921 was repealed on 1 March 2023.", "B": "Incorrect. Under Pemberton v Hughes [1899] 1 Ch 781, service is not required to establish the foreign court's international jurisdiction (though lack of notice may trigger a natural justice defence).", "C": "Correct. Giant Light's 4 international jurisdiction heads exclude PD 63(3) long-arm nexuses (and Pemberton v Hughes confirms presence alone—without service—suffices for jurisdiction). Statutory registration of former RECJA judgments (UK, Australia, Malaysia, India, NZ) was consolidated into REFJA 1959 on 1 March 2023.", "D": "Incorrect. CCAA 2016 applies only where there is an exclusive choice-of-court agreement."}}, {"id": 44, "module": "5.4", "topic": "Foreign Judgments — Final & Conclusive", "tag": "Core Doctrine", "stem": "Which of the following foreign court orders is 'final and conclusive on the merits' for the purpose of common-law recognition in Singapore?", "options": {"A": "An interim Mareva freezing order preserving assets pending trial.", "B": "A refusal of a striking-out application holding that the claimant has a 'good arguable case'.", "C": "A provisional assessment of the merits made during an ex parte stay or injunction hearing that can be freely varied or reopened by the same judge at trial.", "D": "A first-instance judgment on liability and quantum that is currently subject to an appeal in the foreign appellate court, OR an interlocutory ruling finally deciding that no Singapore jurisdiction clause exists."}, "correct": "D", "explanations": {"A": "Incorrect. Under Bunga Melati 5, interim orders preserving the status quo do not conclusively resolve the merits.", "B": "Incorrect. A striking-out refusal finding a 'good arguable case' only sends the claim to trial and is not final and conclusive.", "C": "Incorrect. An order that can be varied or re-opened by the delivering court is not final and conclusive.", "D": "Correct. Under Bunga Melati 5, a first-instance judgment remains final and conclusive (res judicata) even if under appeal, so long as the delivering court cannot vary or reopen it. Under Lakshmi, a foreign interlocutory order is final and conclusive on the specific issue it must finally determine (e.g., whether a Singapore jurisdiction clause exists)."}}, {"id": 45, "module": "5.4", "topic": "Foreign Judgments — Defences (NJ & Fraud)", "tag": "Core Doctrine", "stem": "A judgment debtor resists recognition of a foreign judgment in Singapore on two grounds: (1) the judgment creditor forged an invoice at trial, which the unbiased foreign judge already investigated and rejected as genuine; and (2) the judgment creditor bribed a key witness outside court, which the foreign court also rejected. Under Les Placements, which fraud defence(s) can be raised in Singapore?", "options": {"A": "Ground (1) (intrinsic fraud) is barred unless new evidence not considered by the foreign court (and not reasonably discoverable) emerges; Ground (2) (extrinsic fraud) CAN be raised even if based on evidence already considered by the foreign court.", "B": "Neither (1) nor (2) can be raised in Singapore because the foreign court already ruled on both.", "C": "Both (1) and (2) can be freely relitigated in Singapore as a complete defence to recognition without adducing any new evidence not before the foreign court.", "D": "Ground (1) can always be raised, whereas Ground (2) is barred if the foreign court considered it."}, "correct": "A", "explanations": {"A": "Correct. Under Les Placements, intrinsic fraud (forged evidence/perjury) is a defence only if based on new evidence not considered by the foreign court (and not reasonably discoverable earlier), whereas extrinsic fraud (bribery, tricking settlement, sharp practice) is a defence even if considered by the foreign court.", "B": "Incorrect. Extrinsic fraud (sabotaging the trial from outside, e.g. bribing witnesses) remains a defence even if considered by the foreign court.", "C": "Incorrect. Intrinsic fraud already adjudicated by an unbiased foreign court cannot be relitigated without new evidence.", "D": "Incorrect. This reverses the rules for intrinsic and extrinsic fraud."}}, {"id": 46, "module": "5.4", "topic": "Foreign Judgments — Public Policy & Enforcement", "tag": "Core Doctrine", "stem": "A claimant obtains a foreign judgment ordering specific performance of a share transfer (non-money) and a separate foreign costs order 'to be taxed'. Which statement about enforcement in Singapore is CORRECT?", "options": {"A": "Both orders can be enforced directly in Singapore via a summary judgment debt action, because any final foreign judgment creates an enforceable obligation.", "B": "Neither order can be directly enforced as a debt action because enforcement requires a money judgment for a definite sum; however, the specific performance judgment may be recognised and used for issue estoppel in a fresh Singapore suit.", "C": "Only the untaxed costs order can be directly enforced via PD 63(3)(m).", "D": "Even if procured in breach of a Singapore anti-suit injunction, a foreign judgment for a definite sum must be enforced."}, "correct": "B", "explanations": {"A": "Incorrect. Direct enforcement via an action for an agreed sum requires a money judgment for a definite sum—excluding non-money orders (specific performance/injunctions/constructive trusts per Desert Palace) and unquantified/untaxed sums.", "B": "Correct. Direct common-law enforcement requires a definite money sum. Non-money judgments (like specific performance) cannot be enforced directly, but once recognised, the creditor can sue afresh in Singapore and rely on issue estoppel. (Note: PD 63(3)(m) allows service out for enforcement if the debtor has SG assets.)", "C": "Incorrect. An untaxed/unquantified sum is not a definite sum of money.", "D": "Incorrect. Under WSG Nimbus, a foreign judgment procured contrary to a Singapore ASI is denied recognition on public policy grounds."}}, {"id": 47, "module": "5.4", "topic": "Foreign Judgments — Issue & Henderson Estoppel", "tag": "Core Doctrine", "stem": "In a Malaysian suit, Creditor C successfully sued Debtor D for breaching Obligation 1 of a contract (the Malaysian court held the contract valid). C deliberately withheld suing on Obligation 2—which arose from the exact same facts—purely to harass D with a second lawsuit in Singapore. C now sues D in Singapore on Obligation 2. What can D argue?", "options": {"A": "Strict issue estoppel bars C from suing on Obligation 2 in Singapore simply because the Malaysian court already decided Obligation 1 under the same contract.", "B": "Neither issue estoppel nor Henderson estoppel applies because Obligation 2 was never decided in Malaysia.", "C": "While strict issue estoppel does not cover Obligation 2, Henderson estoppel (extended res judicata) bars C because Obligation 2 was so closely related that it should have been raised in Malaysia, with no fresh evidence or bona fide reason.", "D": "Henderson estoppel applies only where the parties in Singapore are completely identical, never to different issues."}, "correct": "C", "explanations": {"A": "Incorrect. Issue estoppel requires the exact same issue to have been finally and conclusively decided in the foreign proceedings (Merck).", "B": "Incorrect. Even when issue estoppel fails, Henderson estoppel can bar closely related issues or obviously involved non-parties.", "C": "Correct. Under Merck and Humpuss Sea Transport, Henderson estoppel bars a party from litigating a closely-related issue (or involving an obviously-related party) that should have been raised in the prior foreign proceedings, absent fresh evidence or a bona fide reason.", "D": "Incorrect. Henderson estoppel covers BOTH closely-related unlitigated issues AND obviously-involved non-parties."}}, {"id": 48, "module": "5.4", "topic": "Transnational Issue Estoppel", "tag": "2023–2026 Update", "stem": "In Republic of India v Deutsche Telekom AG [2023] SGCA(I) 10 (and [2023] SGCA(I) 4), what did the five-judge Singapore Court of Appeal decide?", "options": {"A": "Transnational issue estoppel applies only to common-law court judgments on the merits, never to arbitral seat-court decisions in civil law countries like Switzerland.", "B": "Sealing orders must be granted automatically in all investor-state enforcement proceedings even after the award has been published online.", "C": "An enforcing court in Singapore must always conduct a full de novo review of arbitral jurisdiction, ignoring prior rulings of the seat court.", "D": "Transnational issue estoppel (extending Merck [2021] 1 SLR 1102) operates in cross-border enforcement to bar relitigation of jurisdictional/validity issues already finally decided by the courts of the arbitral seat; additionally, sealing orders are denied once confidentiality is lost in the public domain."}, "correct": "D", "explanations": {"A": "Incorrect. The 5-judge SGCA(I) explicitly applied transnational issue estoppel to a prior Swiss Federal Supreme Court (seat-court) decision.", "B": "Incorrect. [2023] SGCA(I) 4 expressly denied sealing orders because confidentiality had already been lost in the public domain.", "C": "Incorrect. Transnational issue estoppel precludes relitigating issues already finally determined by the seat court (unless a defence such as natural justice, fraud, or public policy applies).", "D": "Correct. In [2023] SGCA(I) 10, the SGCA(I) extended Merck transnational issue estoppel to prior seat-court rulings on validity/jurisdiction; in [2023] SGCA(I) 4, it held sealing/privacy orders are refused once confidentiality is substantially lost in the public domain."}}, {"id": 49, "module": "5.3", "topic": "Indonesia — Formation & Formalities", "tag": "Core Doctrine", "stem": "Under Indonesian contract law, when is a written contract formed, when is an offer revocable, and what formality is required to use a contract as evidence in an Indonesian civil lawsuit?", "options": {"A": "Formed upon receipt of acceptance; a legitimate offer is irrevocable unless revocation power was reserved; civil lawsuit evidence requires payment of stamp duty (no 'seal' is needed, and stamp duty can be paid late by post-stamping).", "B": "Formed upon dispatch of acceptance; offers are always revocable until accepted; no stamp duty is ever required for court evidence.", "C": "Every commercial contract—even a simple supply agreement—must be executed by notarial deed and registered in a Registry Office to be binding.", "D": "Formed only when notarised in Bahasa Indonesia and witnessed by two court bailiffs."}, "correct": "A", "explanations": {"A": "Correct. Under Indonesian doctrine, a written acceptance is effective upon receipt by the offeror, a legitimate offer is irrevocable unless revocation power was reserved, and using a contract as evidence in a civil lawsuit requires stamp duty (Law No. 10 of 2020 — a fiscal/evidential requirement only; there is no 'under seal' requirement and an unstamped contract can be post-stamped) (while land, IP, and company incorporation require writing and registration).", "B": "Incorrect. Written acceptance is effective upon receipt (not dispatch), offers are irrevocable unless power to revoke is reserved, and stamp duty is required for civil lawsuit evidence.", "C": "Incorrect. General contracts do not require writing or registration to be binding; only specific categories (land, IP rights, incorporating a limited liability company) require writing/notarial deed and registration.", "D": "Incorrect. There is no requirement for witnessing by court bailiffs."}}, {"id": 50, "module": "5.3", "topic": "Thailand — Implied Terms & Good Faith", "tag": "Core Doctrine", "stem": "In the 2012 Thai Supreme Court case where a guarantor handed over a land title deed, ID copy, and a signed blank sheet of paper—which the creditor then filled in as a power of attorney to mortgage the land—how did the Supreme Court rule?", "options": {"A": "The mortgage was void under s 199/2545 because the blank sheet did not state a specific debt amount in accordance with the general statutory framework and judicial practice.", "B": "The guarantor was held grossly negligent and in breach of good faith, having impliedly permitted the misuse of the signed blank sheet.", "C": "The creditor's filling in of the blank sheet was automatically nullified as a fictitious intention under s 155 CCC.", "D": "Thai law recognises a strict common-law 'officious bystander' test for implied terms and struck down the mortgage."}, "correct": "B", "explanations": {"A": "Incorrect. Case No. 199/2545 (2002) involved an alleged surety contract omitting the debt amount (where the surety was NOT liable); the 2012 blank-sheet case reached the opposite outcome on foreseeability and gross negligence.", "B": "Correct. In the 2012 case, the Thai Supreme Court held that by signing and handing over a blank sheet with title deeds, the claimant could have foreseen a sale or mortgage and was guilty of 'gross negligence', violating good faith rather than the defendant. (Note also that Thai law has no formal test for implied terms, though courts imply terms via good faith, as in the bank-avalled promissory note and 2nd/3rd supplemental overdraft cases.)", "C": "Incorrect. Section 155 CCC requires collusive fictitious intention between both parties, which was not the issue here.", "D": "Incorrect. Thai law has no common-law test for implication; 'implied terms' are treated as applications of the good faith principle under s 368 CCC."}}, {"id": 51, "module": "5.3", "topic": "Thailand — Tort s 421 & Indirect Liability", "tag": "Core Doctrine", "stem": "Company T launches a promotion offering to double the value of competitor Company B's 80-Baht discount coupons to 160 Baht if customers shop at Company T instead. Separately, an employee negligently injures a pedestrian while driving a company delivery van. Which Thai CCC provisions apply?", "options": {"A": "Company T is immune because exercising a commercial marketing right can never be a tort; the employer is liable only under s 420.", "B": "Company T is liable under s 428 CCC (employer and contractor); the employee's driving falls solely under s 427 CCC.", "C": "Company T is liable under s 421 CCC (exercise of a right whose ONLY purpose is to injure another); the employer is jointly liable under s 425 CCC (and vehicle controller liability under s 437 CCC).", "D": "Section 421 CCC applies whenever a defendant has mixed motives—even if its primary purpose was legitimate profit-making."}, "correct": "C", "explanations": {"A": "Incorrect. Under s 421 CCC, exercising an otherwise lawful right solely to injure another is wrongful; and employer-employee joint liability is specifically governed by s 425.", "B": "Incorrect. Section 428 governs employer–contractor relationships and s 427 governs principal–agent relationships, not coupon-doubling or employee driving.", "C": "Correct. Supreme Court Judgment No. 6599 held Company T's coupon-doubling scheme wrongful under s 421 CCC (see also Judgment No. 1992/2538 on premature hostile bankruptcy petitions). Employers are jointly liable with employees under s 425 CCC (distinct from s 427 principal/agent and s 428 employer/contractor), and vehicle controllers face strict-style liability under s 437 CCC unless force majeure or victim fault is proven.", "D": "Incorrect. Section 421 CCC requires proving that the defendant's ONLY purpose was to cause injury to another (Judgment No. 1992/2538)."}}, {"id": 52, "module": "5.3", "topic": "Indonesia — Jurisdiction Case Studies", "tag": "Core Doctrine", "stem": "500 Indonesian mineworkers employed by PT IndoMine sue Company C—a Singapore-incorporated company whose only connection to Indonesia is holding shares in PT IndoMine—for unpaid wages in the local Indonesian Industrial Relations Court. How can Company C contest jurisdiction?", "options": {"A": "Company C cannot contest jurisdiction because Industrial Relations Courts have universal jurisdiction over foreign shareholders of Indonesian employers in accordance with the general statutory framework and judicial practice.", "B": "The dispute must be transferred to the State Administrative Court because mining concessions involve state land.", "C": "Company C must first file a full defence on the merits and wait until final judgment to appeal on jurisdiction.", "D": "Company C lacks an employment contract with the miners (defeating absolute competence) AND has no presence in Indonesia beyond shareholding (defeating territorial/relative competence)."}, "correct": "D", "explanations": {"A": "Incorrect. Under the doctrine of territorial sovereignty, Indonesian courts cannot exercise extraterritorial authority over a foreign shareholder with no employment relationship or local presence.", "B": "Incorrect. The State Administrative Court reviews administrative decisions such as land certificates (a pure land-ownership dispute is civil, for the District Court), not wage claims by employees against a foreign shareholder.", "C": "Incorrect. Jurisdictional objections (lack of absolute or relative competence) are raised as exceptions decided BEFORE the merits (Art 134/136 HIR).", "D": "Correct. Under Case Study 2, Industrial Relations Courts only have absolute competence over disputes arising from an employment agreement between employer and employee; without that, both absolute competence and territorial/relative competence fail. (Contrast Case Study 1: a land-ownership dispute is civil and stays in the District Court; A's absolute-competence objection works only if the claim in substance attacks the land certificate, which is for the State Administrative Court.)"}}, {"id": 53, "module": "5.3", "topic": "APAC Privilege — Australia, Japan & China", "tag": "Core Doctrine", "stem": "Which statement accurately compares in-house legal privilege across Australia, Japan, and China?", "options": {"A": "Australia assesses in-house independence via 4 factors (practising certificate, reporting/alteration by non-lawyers, non-legal roles, and business-linked remuneration); Japan limits protection to documents held by registered attorneys (not in-house/client possession); China extends no privilege to lawyers or in-house counsel.", "B": "Australia grants automatic privilege to all in-house counsel regardless of whether they hold a practising certificate, report to non-lawyers, or receive business-linked bonuses.", "C": "Japan grants full privilege to advice kept on the corporate client's servers even if drafted by unlicensed in-house staff.", "D": "China recognises full statutory legal advice privilege for both external PRC lawyers and MNC in-house counsel."}, "correct": "A", "explanations": {"A": "Correct. Australia applies a strict 4-limb independence inquiry for in-house counsel; Japan protects only documents/communications kept by registered attorneys at law (Bengoshi/Gaiben), not documents in the client's or in-house counsel's possession; China has no concept of privilege for lawyers or in-house counsel. (Japan narrow exception since 25 Dec 2020: JFTC determination procedure for outside-counsel advice in cartel investigations — unverified.)", "B": "Incorrect. In Australia, failing to hold a current practising certificate, sharing drafts for business approval/alteration, holding non-legal roles, or participating in business-linked remuneration all weigh against independence and privilege.", "C": "Incorrect. In Japan, once documents are in the possession of the client or anyone other than a registered attorney, they receive no protection from disclosure.", "D": "Incorrect. China does not recognise legal privilege for Chinese lawyers or in-house counsel."}}, {"id": 54, "module": "5.4", "topic": "Limits on Choice of Law — Mandatory Rules", "tag": "Core Doctrine", "stem": "Under JIO Minerals, when will a Singapore statute impliedly override the ordinary choice-of-law rules as a forum mandatory rule, and what tension arises from Desert Palace regarding 'statutory public policy'?", "options": {"A": "A statute is an implied forum mandatory rule if it merely supplements existing private rights; Desert Palace held statutory policies never override common-law choice-of-law rules.", "B": "A statute impliedly overrides choice-of-law rules if it performs a 'regulatory' or 'protective' function (rather than merely supplementing private rights); Desert Palace suggested statutory policies (e.g., against unregulated gambling) rank above common-law choice-of-law rules, though commentators note this blurs statutory policy with implied mandatory rules.", "C": "Only statutes enacted before 1965 can qualify as forum mandatory rules under JIO Minerals.", "D": "Forum mandatory rules apply only to tort claims and can never override an express choice-of-law clause in a contract."}, "correct": "B", "explanations": {"A": "Incorrect. Supplementary statutes do NOT override choice-of-law rules; regulatory/protective statutes do. And Desert Palace suggested statutory policies trump common-law choice-of-law rules.", "B": "Correct. JIO Minerals distinguishes regulatory/protective statutes (public-interest flavour -> implied forum mandatory rule) from supplementary statutes. Desert Palace treated statutory public policy against unregulated gambling as overriding choice-of-law rules—creating doctrinal tension with implied forum mandatory rules (Venetian Macau [2026] SGHC 180 followed Desert Palace in setting aside REFJA registration of a gambling-debt judgment).", "C": "Incorrect. There is no 1965 cut-off date.", "D": "Incorrect. Forum mandatory rules can override choice-of-law rules in both contract and tort."}}, {"id": 55, "module": "5.4", "topic": "Service Out — Contract Nexuses (PD 63(3))", "tag": "Core Doctrine", "stem": "Which of the following satisfies a contractual sufficient-nexus head under PD 63(3)(d) or PD 63(3)(e) for service out of Singapore?", "options": {"A": "A breach committed abroad of a contract that could equally have been performed in Malaysia or Singapore.", "B": "Any contract denominated in Singapore Dollars, even if negotiated, signed, and performed entirely abroad.", "C": "A contract signed abroad that was substantially negotiated in Singapore (DJS Solutions), OR a foreign breach of a contract that can only be performed in Singapore rendering Singapore performance impossible (Recovery Vehicle I).", "D": "A contract governed by French law between two French companies with no Singapore connection."}, "correct": "C", "explanations": {"A": "Incorrect. Recovery Vehicle I requires that the contract can ONLY be performed in Singapore.", "B": "Incorrect. Currency alone is not a PD 63(3)(d)/(e) jurisdictional head.", "C": "Correct. Under PD 63(3)(d)(i) read with DJS Solutions Engineering v AGR 1 [2021] SGHC 19, an 'essential step' taken in Singapore includes substantial negotiation in Singapore. Under PD 63(3)(e) read with Recovery Vehicle I, a breach committed abroad suffices if the contract can ONLY be performed in Singapore and the breach renders Singapore performance impossible.", "D": "Incorrect. None of the PD 63(3)(d) or (e) heads are satisfied."}}, {"id": 56, "module": "5.4", "topic": "Non-Contractual ASI & Comity", "tag": "Core Doctrine", "stem": "Absent any jurisdiction clause, a Singapore court finds that it has jurisdiction over the respondent and that Singapore is the natural forum. Is that alone sufficient to grant a non-contractual anti-suit injunction restraining parallel foreign proceedings?", "options": {"A": "Yes. Whenever Singapore is the natural forum, parallel foreign proceedings are automatically restrained to avoid fragmentation.", "B": "Yes, provided the foreign court has not yet issued a final money judgment.", "C": "No. Non-contractual ASIs are strictly prohibited under Singapore law; ASIs exist only for breaches of exclusive jurisdiction clauses.", "D": "No. Comity forbids interfering solely because Singapore is the natural forum; the applicant must also prove the foreign proceedings are 'vexatious or oppressive' (oppressive procedures/extreme inconvenience OR bad faith to frustrate SG proceedings, per Lakshmi / Kirkham v Trane) without unreasonable delay."}, "correct": "D", "explanations": {"A": "Incorrect. Parallel proceedings in a foreign court with jurisdiction are not ipso facto illegitimate; comity prevents Singapore courts from restraining them merely because Singapore is the natural forum.", "B": "Incorrect. Mere absence of a foreign judgment does not establish vexation or oppression.", "C": "Incorrect. Non-contractual ASIs are available, though granted sparingly out of respect for comity.", "D": "Correct. Under Lakshmi and Kirkham v Trane, a non-contractual ASI requires: (1) amenability to SG jurisdiction, (2) SG is natural forum, (3) foreign proceedings are vexatious/oppressive (either oppressive procedures/extreme inconvenience or bad faith to frustrate SG proceedings), and (4) no unreasonable delay."}}];
+const STORAGE_KEY = 'partb_53_54_quiz_v1';
+
+let state = {
+  mode: 'study', // 'study' | 'exam'
+  examSubmitted: false,
+  moduleFilter: 'ALL',
+  topicFilter: 'ALL',
+  statusFilter: 'ALL',
+  searchQuery: '',
+  viewMode: 'single', // 'single' | 'list'
+  currentIndex: 0,
+  answers: {}, // { [id]: 'A'|'B'|'C'|'D' }
+  flags: {}    // { [id]: true }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        state = { ...state, ...parsed };
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      mode: state.mode,
+      examSubmitted: state.examSubmitted,
+      answers: state.answers,
+      flags: state.flags
+    }));
+  } catch (e) {}
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getFilteredQuestions() {
+  const qLower = state.searchQuery.trim().toLowerCase();
+  return QUESTIONS.filter(q => {
+    if (state.moduleFilter === '5.3' && q.module !== '5.3') return false;
+    if (state.moduleFilter === '5.4' && q.module !== '5.4') return false;
+    if (state.moduleFilter === 'UPDATES' && !q.tag.includes('Update') && !q.tag.includes('Errata')) return false;
+    if (state.topicFilter !== 'ALL' && q.topic !== state.topicFilter) return false;
+    const ans = state.answers[q.id];
+    const revealed = state.mode === 'study' ? Boolean(ans) : state.examSubmitted;
+    if (state.statusFilter === 'UNANSWERED' && ans) return false;
+    if (state.statusFilter === 'CORRECT' && (!revealed || ans !== q.correct)) return false;
+    if (state.statusFilter === 'INCORRECT' && (!revealed || !ans || ans === q.correct)) return false;
+    if (state.statusFilter === 'FLAGGED' && !state.flags[q.id]) return false;
+    if (qLower) {
+      const hay = [
+        q.stem, q.topic, q.tag,
+        ...Object.values(q.options),
+        ...Object.values(q.explanations)
+      ].join(' ').toLowerCase();
+      if (!hay.includes(qLower)) return false;
+    }
+    return true;
+  });
+}
+
+function populateTopics() {
+  const sel = document.getElementById('topicSelect');
+  const current = state.topicFilter;
+  const topics = Array.from(new Set(
+    QUESTIONS
+      .filter(q => state.moduleFilter === 'ALL' || state.moduleFilter === 'UPDATES' || q.module === state.moduleFilter)
+      .map(q => q.topic)
+  ));
+  sel.innerHTML = '<option value="ALL">All Topics</option>' +
+    topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+  sel.value = topics.includes(current) ? current : 'ALL';
+  state.topicFilter = sel.value;
+}
+
+function updateStats() {
+  const answeredIds = Object.keys(state.answers);
+  const total = QUESTIONS.length;
+  const revealed = state.mode === 'study' ? true : state.examSubmitted;
+
+  let correctCount = 0;
+  let c53 = 0;
+  let c54 = 0;
+  QUESTIONS.forEach(q => {
+    const a = state.answers[q.id];
+    if (a && a === q.correct) {
+      correctCount++;
+      if (q.module === '5.3') c53++;
+      else c54++;
+    }
+  });
+
+  document.getElementById('statAnswered').textContent = `${answeredIds.length} / ${total}`;
+  if (revealed && answeredIds.length > 0) {
+    const denom = state.mode === 'exam' ? total : answeredIds.length;
+    document.getElementById('statScore').textContent = `${Math.round((correctCount / denom) * 100)}% (${correctCount}/${denom})`;
+    document.getElementById('stat53').textContent = `${c53} / 28`;
+    document.getElementById('stat54').textContent = `${c54} / 28`;
+  } else if (state.mode === 'exam' && !state.examSubmitted) {
+    document.getElementById('statScore').textContent = 'Pending Submit';
+    document.getElementById('stat53').textContent = `${QUESTIONS.filter(q => q.module === '5.3' && state.answers[q.id]).length} / 28`;
+    document.getElementById('stat54').textContent = `${QUESTIONS.filter(q => q.module === '5.4' && state.answers[q.id]).length} / 28`;
+  } else {
+    document.getElementById('statScore').textContent = '0%';
+    document.getElementById('stat53').textContent = '0 / 28';
+    document.getElementById('stat54').textContent = '0 / 28';
+  }
+
+  document.getElementById('btnSubmitExam').style.display = (state.mode === 'exam' && !state.examSubmitted) ? 'inline-block' : 'none';
+}
+
+function renderQuestionCard(q, idxInFiltered, filteredTotal) {
+  const chosen = state.answers[q.id];
+  const isRevealed = state.mode === 'study' ? Boolean(chosen) : state.examSubmitted;
+  const isFlagged = Boolean(state.flags[q.id]);
+  const isUpdate = q.tag.includes('Update') || q.tag.includes('Errata');
+
+  const optionsHtml = ['A', 'B', 'C', 'D'].map(letter => {
+    let cls = 'option-btn';
+    if (isRevealed) {
+      if (letter === q.correct) cls += ' correct-opt';
+      else if (letter === chosen) cls += ' wrong-opt';
+    } else if (letter === chosen) {
+      cls += ' selected';
+    }
+    return `
+      <button type="button" class="${cls}" data-qid="${q.id}" data-opt="${letter}">
+        <span class="opt-letter">${letter}</span>
+        <span>${escapeHtml(q.options[letter])}</span>
+      </button>
+    `;
+  }).join('');
+
+  let explanationsHtml = '';
+  if (isRevealed) {
+    const isRight = chosen === q.correct;
+    const banner = chosen
+      ? (isRight
+          ? `<div class="verdict-banner right">&#10003; Correct! Option ${q.correct} is right.</div>`
+          : `<div class="verdict-banner wrong">&#10007; Incorrect (you chose ${chosen}). Correct answer is Option ${q.correct}.</div>`)
+      : `<div class="verdict-banner wrong">Unanswered. Correct answer is Option ${q.correct}.</div>`;
+
+    const items = ['A', 'B', 'C', 'D'].map(letter => {
+      const rightOpt = letter === q.correct;
+      const chosenWrong = letter === chosen && !rightOpt;
+      let itemCls = 'exp-item';
+      if (rightOpt) itemCls += ' is-right';
+      else if (chosenWrong) itemCls += ' is-chosen-wrong';
+      const label = rightOpt ? '&#10003; Right' : '&#10007; Wrong';
+      return `
+        <div class="${itemCls}">
+          <div class="exp-head">Option ${letter} &mdash; ${label}${letter === chosen ? ' (Your choice)' : ''}</div>
+          <div>${escapeHtml(q.explanations[letter])}</div>
+        </div>
+      `;
+    }).join('');
+
+    explanationsHtml = `<div class="explanations-box">${banner}${items}</div>`;
+  }
+
+  return `
+    <article class="question-card" data-qid="${q.id}">
+      <div class="q-meta">
+        <div class="badges">
+          <span class="badge">Q${q.id} &bull; ${q.module}</span>
+          <span class="badge topic">${escapeHtml(q.topic)}</span>
+          <span class="badge ${isUpdate ? 'update' : 'topic'}">${escapeHtml(q.tag)}</span>
+        </div>
+        <button type="button" class="flag-btn ${isFlagged ? 'flagged' : ''}" data-flag="${q.id}">
+          ${isFlagged ? '&#9873; Flagged' : '&#9872; Flag'}
+        </button>
+      </div>
+      <div class="q-stem">${escapeHtml(q.stem)}</div>
+      <div class="options-list">${optionsHtml}</div>
+      ${explanationsHtml}
+      ${state.viewMode === 'single' ? `
+        <div class="nav-footer">
+          <button type="button" class="btn-secondary" id="btnPrev" ${idxInFiltered <= 0 ? 'disabled' : ''}>&larr; Previous</button>
+          <span style="font-size:0.84rem;color:var(--text-light);font-weight:600;">Showing ${idxInFiltered + 1} of ${filteredTotal}</span>
+          <button type="button" class="btn-primary" id="btnNext" ${idxInFiltered >= filteredTotal - 1 ? 'disabled' : ''}>Next &rarr;</button>
+        </div>
+      ` : ''}
+    </article>
+  `;
+}
+
+function render() {
+  const filtered = getFilteredQuestions();
+  if (state.currentIndex >= filtered.length) state.currentIndex = Math.max(0, filtered.length - 1);
+
+  document.getElementById('navCount').textContent = filtered.length;
+  const qGrid = document.getElementById('qGrid');
+  qGrid.innerHTML = filtered.map((q, idx) => {
+    const ans = state.answers[q.id];
+    const revealed = state.mode === 'study' ? Boolean(ans) : state.examSubmitted;
+    let cls = 'q-dot';
+    if (state.viewMode === 'single' && idx === state.currentIndex) cls += ' current';
+    if (revealed && ans) cls += (ans === q.correct ? ' correct' : ' wrong');
+    else if (ans) cls += ' answered';
+    if (state.flags[q.id]) cls += ' flagged';
+    return `<button type="button" class="${cls}" data-nav-idx="${idx}">${q.id}</button>`;
+  }).join('');
+
+  const main = document.getElementById('mainContent');
+  if (filtered.length === 0) {
+    main.innerHTML = '<div class="empty-state">No questions match your current filters. Clear search or change filters to continue.</div>';
+  } else if (state.viewMode === 'single') {
+    main.innerHTML = renderQuestionCard(filtered[state.currentIndex], state.currentIndex, filtered.length);
+  } else {
+    main.innerHTML = filtered.map((q, idx) => renderQuestionCard(q, idx, filtered.length)).join('');
+  }
+
+  document.getElementById('btnStudyMode').classList.toggle('active', state.mode === 'study');
+  document.getElementById('btnExamMode').classList.toggle('active', state.mode === 'exam');
+  document.getElementById('btnViewToggle').textContent = state.viewMode === 'single' ? 'View: Single Question' : 'View: All Questions';
+
+  document.querySelectorAll('#moduleTabs .tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.module === state.moduleFilter);
+  });
+
+  updateStats();
+}
+
+function selectOption(qid, letter) {
+  if (state.mode === 'exam' && state.examSubmitted) return;
+  if (state.mode === 'study' && state.answers[qid]) return;
+  state.answers[qid] = letter;
+  saveState();
+  render();
+}
+
+// Event delegation
+document.getElementById('mainContent').addEventListener('click', e => {
+  const optBtn = e.target.closest('.option-btn');
+  if (optBtn) {
+    selectOption(Number(optBtn.dataset.qid), optBtn.dataset.opt);
+    return;
+  }
+  const flagBtn = e.target.closest('.flag-btn');
+  if (flagBtn) {
+    const qid = Number(flagBtn.dataset.flag);
+    if (state.flags[qid]) delete state.flags[qid];
+    else state.flags[qid] = true;
+    saveState();
+    render();
+    return;
+  }
+  if (e.target.id === 'btnPrev' && state.currentIndex > 0) {
+    state.currentIndex--;
+    render();
+  } else if (e.target.id === 'btnNext') {
+    const filtered = getFilteredQuestions();
+    if (state.currentIndex < filtered.length - 1) {
+      state.currentIndex++;
+      render();
+    }
+  }
+});
+
+document.getElementById('qGrid').addEventListener('click', e => {
+  const dot = e.target.closest('.q-dot');
+  if (!dot) return;
+  state.currentIndex = Number(dot.dataset.navIdx);
+  if (state.viewMode !== 'single') state.viewMode = 'single';
+  render();
+});
+
+document.getElementById('moduleTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  state.moduleFilter = btn.dataset.module;
+  state.currentIndex = 0;
+  populateTopics();
+  render();
+});
+
+document.getElementById('topicSelect').addEventListener('change', e => {
+  state.topicFilter = e.target.value;
+  state.currentIndex = 0;
+  render();
+});
+
+document.getElementById('statusSelect').addEventListener('change', e => {
+  state.statusFilter = e.target.value;
+  state.currentIndex = 0;
+  render();
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.searchQuery = e.target.value;
+  state.currentIndex = 0;
+  render();
+});
+
+document.getElementById('btnStudyMode').addEventListener('click', () => {
+  state.mode = 'study';
+  saveState();
+  render();
+});
+
+document.getElementById('btnExamMode').addEventListener('click', () => {
+  state.mode = 'exam';
+  saveState();
+  render();
+});
+
+document.getElementById('btnViewToggle').addEventListener('click', () => {
+  state.viewMode = state.viewMode === 'single' ? 'list' : 'single';
+  render();
+});
+
+document.getElementById('btnSubmitExam').addEventListener('click', () => {
+  state.examSubmitted = true;
+  saveState();
+  render();
+});
+
+document.getElementById('btnRetryWrong').addEventListener('click', () => {
+  const wrongIds = QUESTIONS
+    .filter(q => state.answers[q.id] && state.answers[q.id] !== q.correct)
+    .map(q => q.id);
+  if (wrongIds.length === 0) return;
+  wrongIds.forEach(id => { delete state.answers[id]; });
+  state.examSubmitted = false;
+  state.statusFilter = 'UNANSWERED';
+  document.getElementById('statusSelect').value = 'UNANSWERED';
+  state.currentIndex = 0;
+  saveState();
+  render();
+});
+
+document.getElementById('btnReset').addEventListener('click', () => {
+  document.getElementById('resetModal').classList.add('open');
+});
+document.getElementById('btnCancelReset').addEventListener('click', () => {
+  document.getElementById('resetModal').classList.remove('open');
+});
+document.getElementById('btnConfirmReset').addEventListener('click', () => {
+  state.answers = {};
+  state.flags = {};
+  state.examSubmitted = false;
+  state.statusFilter = 'ALL';
+  document.getElementById('statusSelect').value = 'ALL';
+  state.currentIndex = 0;
+  document.getElementById('resetModal').classList.remove('open');
+  saveState();
+  render();
+});
+
+document.addEventListener('keydown', e => {
+  if (document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+    if (e.key === 'Escape') document.activeElement.blur();
+    return;
+  }
+  if (e.key === '/') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+    return;
+  }
+  const filtered = getFilteredQuestions();
+  if (filtered.length === 0) return;
+  const q = filtered[state.currentIndex];
+  const mapKey = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', 'a': 'A', 'b': 'B', 'c': 'C', 'd': 'D' };
+  const lower = e.key.toLowerCase();
+  if (mapKey[lower] && state.viewMode === 'single') {
+    selectOption(q.id, mapKey[lower]);
+  } else if ((lower === 'n' || e.key === 'ArrowRight') && state.viewMode === 'single') {
+    if (state.currentIndex < filtered.length - 1) { state.currentIndex++; render(); }
+  } else if ((lower === 'p' || e.key === 'ArrowLeft') && state.viewMode === 'single') {
+    if (state.currentIndex > 0) { state.currentIndex--; render(); }
+  } else if (lower === 'f' && state.viewMode === 'single') {
+    if (state.flags[q.id]) delete state.flags[q.id];
+    else state.flags[q.id] = true;
+    saveState();
+    render();
+  }
+});
+
+
+function triggerDownload(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.getElementById('btnDownloadHtml').addEventListener('click', () => {
+  const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  triggerDownload('5.3-5.4_Practice_Questions.html', docHtml, 'text/html;charset=utf-8');
+});
+
+document.getElementById('btnExportMd').addEventListener('click', () => {
+  const lines = ['# Part B Practice Questions — 5.3 & 5.4 Review Sheet\n'];
+  QUESTIONS.forEach(q => {
+    const ans = state.answers[q.id];
+    const status = !ans ? 'Unanswered' : (ans === q.correct ? 'Correct' : `Incorrect (Chose ${ans})`);
+    lines.push(`## Q${q.id} [${q.module} | ${q.topic}] (${status})`);
+    lines.push(q.stem + '\n');
+    ['A', 'B', 'C', 'D'].forEach(k => {
+      const mark = k === q.correct ? ' [RIGHT]' : '';
+      lines.push(`- **${k}.** ${q.options[k]}${mark}`);
+      lines.push(`  - *Explanation:* ${q.explanations[k]}`);
+    });
+    lines.push('');
+  });
+  triggerDownload('5.3-5.4_Review_Notes.md', lines.join('\n'), 'text/markdown;charset=utf-8');
+});
+
+loadState();
+populateTopics();
+render();
+</script>
+</body>
+</html>
