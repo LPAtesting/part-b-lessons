@@ -8,6 +8,16 @@ What's inside:
   those corrections are carried into the lessons and questions and marked green (2,183 edits on 21 Nov, plus 462
   from a second, item-by-item sweep on 2 Dec). Each subject's Start page has the corrected Law Updates file in full.
   The **Updates log** page (sidebar) lists every change; the 2 Dec ones are tagged "2 Dec".
+- **In simple terms + quick examples** (added 2 Dec 2026): every section opens with a short plain-language note,
+  two or three made-up mini examples and plain meanings for jargon; every lesson has a "Put simply" line. These
+  are new teaching text written from the lessons, not part of the pre-writes.
+- **Study plan** (sidebar → Study plan): spreads everything that is left over 30 days (or any number), with an
+  exact list of sections for each day. Saved in your browser only.
+- **Sample exam** (sidebar → Sample exam): three original 2-hour mock written papers in the format of the 2025
+  Session 1 papers (Ethics; Dispute Resolution Paper 1; Private Client Paper 1), with marking guides built from
+  the lessons. They are not real past papers and the guides are not an official scheme.
+- **Built-in questions**: options are shuffled each time, and long correct answers were shortened (the full
+  original answer is shown in the explanation after you check).
 - **MCQ banks**: the ten sample-question banks (sidebar → MCQ banks), corrected the same way.
   The standalone files are also in `mcq/`.
 - **Comments**: select any text → Comment (or Ctrl/Cmd+Shift+M). Saved in your browser; with a GitHub token
