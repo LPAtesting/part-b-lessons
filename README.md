@@ -1,6 +1,6 @@
 # Part B · Lessons + MCQ banks (1.1–5.4)
 
-One self-contained page: `index.html`. Download it and open it in a browser (no install, no server needed).
+Live: https://lpatesting.github.io/part-b-lessons/ — or download `index.html` and open it in a browser (no install, no server needed).
 
 What's inside:
 - **Lessons for all 24 subjects** (word-for-word pre-writes, flowcharts, glossaries, built-in questions).
